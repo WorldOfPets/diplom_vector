@@ -39,12 +39,16 @@
                         @else
                             <div class="flex h-full items-center justify-center text-3xl">📖</div>
                         @endif
-                        <span class="absolute right-3 top-3 chip {{ $steps === 3 ? 'border-mint/20 bg-mint-soft text-mint-ink' : '' }}">
-                            @if($steps === 3)
+                        @if($steps === 3)
+                            <span class="chip absolute right-3 top-3 border-mint/20 bg-mint-soft text-mint-ink shadow-sm">
                                 <x-icon name="check" class="h-3 w-3" />
-                            @endif
-                            {{ $steps }}/3
-                        </span>
+                                {{ $steps }}/3
+                            </span>
+                        @else
+                            <span class="chip absolute right-3 top-3 border-white/25 bg-ink/80 text-white shadow-sm backdrop-blur">
+                                {{ $steps }}/3
+                            </span>
+                        @endif
                     </div>
                     <div class="flex flex-1 flex-col p-5">
                         <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">

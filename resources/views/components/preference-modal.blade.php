@@ -4,7 +4,7 @@
     $preferenceTone = \App\Support\Preferences::tone($preferenceUser);
 @endphp
 
-@if(! \App\Support\Preferences::isSet($preferenceUser))
+@if(! \App\Support\Preferences::isSet($preferenceUser) && ! (app()->isLocal() && request()->boolean('preview')))
     <div
         x-data="{
             open: ! sessionStorage.getItem('vektor-prefs-skipped'),

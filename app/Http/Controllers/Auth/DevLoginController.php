@@ -39,7 +39,7 @@ class DevLoginController extends Controller
         $user->fill([
             'name' => $data['name'],
             'role' => UserRole::from($data['role']),
-            'group_id' => $data['group_id'] ?? null,
+            'group_id' => $data['group_id'] ?? $user->group_id,
         ]);
 
         if ($user->role !== UserRole::Student) {

@@ -1,14 +1,8 @@
 @php
     $theme = \App\Support\Preferences::theme();
     $tone = \App\Support\Preferences::tone();
-    $palette = [
-        'blue' => ['soft' => 'bg-brand-soft', 'text' => 'text-brand-deep', 'dot' => 'bg-brand', 'line' => 'border-brand/20'],
-        'lilac' => ['soft' => 'bg-lilac-soft', 'text' => 'text-lilac', 'dot' => 'bg-lilac', 'line' => 'border-lilac/20'],
-        'coral' => ['soft' => 'bg-coral-soft', 'text' => 'text-coral', 'dot' => 'bg-coral', 'line' => 'border-coral/20'],
-        'mint' => ['soft' => 'bg-mint-soft', 'text' => 'text-mint-ink', 'dot' => 'bg-mint', 'line' => 'border-mint/20'],
-        'amber' => ['soft' => 'bg-amber-soft', 'text' => 'text-amber-ink', 'dot' => 'bg-amber', 'line' => 'border-amber/20'],
-    ];
     $heroPhoto = \App\Support\PhotoLibrary::get('media/photos/hero-campus.jpg');
+    $quotePhoto = \App\Support\PhotoLibrary::get('media/photos/students-smiling.jpg');
     $siteUrl = url('/');
     $siteDescription = '«Вектор» — цифровой тренажёр эмоционального интеллекта и мотивации для студентов СПО: диагностика ЭИ, '.$trainerCount.' интерактивных упражнений, 18 презентаций теории, дневник эмоций и сертификат.';
     $structuredData = [
@@ -49,13 +43,15 @@
             ],
         ],
     ];
+    $marquee = ['эмоции — это данные', 'внимание', 'выбор', 'практика', 'динамика', 'без ярлыков'];
 @endphp
 <!DOCTYPE html>
 <html lang="ru" class="h-full scroll-smooth" data-theme="{{ $theme }}" data-tone="{{ $tone }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="{{ $theme === 'dark' ? '#0b0e14' : '#f7f5f0' }}">
+    <meta name="theme-color" content="{{ $theme === 'dark' ? '#08090b' : '#f6f5f0' }}">
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">document.documentElement.classList.add('js');</script>
     <x-seo
         title="Тренажёр эмоционального интеллекта для студентов СПО"
         :description="$siteDescription"
@@ -68,372 +64,370 @@
     @include('partials.pwa-head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full overflow-x-hidden bg-paper">
-<div class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-    <div class="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand/10 blur-3xl"></div>
-    <div class="absolute right-0 top-24 h-80 w-80 rounded-full bg-coral/10 blur-3xl"></div>
-    <div class="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-mint/10 blur-3xl"></div>
-    <div class="absolute inset-0 grain opacity-60"></div>
-</div>
+<body class="min-h-full overflow-x-hidden bg-paper text-ink">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper">
+    К содержанию
+</a>
 
-<header class="sticky top-0 z-40 border-b border-line/60 bg-paper/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+<header
+    class="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300"
+    x-data="{ scrolled: false, menu: false }"
+    @scroll.window="scrolled = window.scrollY > 12"
+    :class="scrolled || menu ? 'border-b border-line bg-paper/90 backdrop-blur-xl' : 'border-b border-transparent'"
+>
+    <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[72px]">
         <x-logo />
-        <nav class="hidden items-center gap-6 text-sm font-semibold text-ink-soft md:flex">
-            <a href="#how" class="transition hover:text-ink">Как работает</a>
-            <a href="#modules" class="transition hover:text-ink">Модули</a>
-            <a href="#diagnostics" class="transition hover:text-ink">Диагностика</a>
-            <a href="#guide" class="transition hover:text-ink">Гайд</a>
-            <a href="#principles" class="transition hover:text-ink">Принципы</a>
+
+        <nav class="hidden items-center gap-8 font-mono text-[10px] uppercase tracking-[0.18em] text-muted lg:flex" aria-label="Разделы страницы">
+            <a href="#how" class="transition hover:text-ink"><span class="mr-1.5 text-muted">02</span>Как работает</a>
+            <a href="#modules" class="transition hover:text-ink"><span class="mr-1.5 text-muted">03</span>Модули</a>
+            <a href="#diagnostics" class="transition hover:text-ink"><span class="mr-1.5 text-muted">04</span>Диагностика</a>
+            <a href="#guide" class="transition hover:text-ink"><span class="mr-1.5 text-muted">06</span>Маршрут</a>
         </nav>
+
         <div class="flex items-center gap-2">
-            <x-install-app variant="header" />
+            <div class="hidden sm:block">
+                <x-install-app variant="header" />
+            </div>
             @auth
-                <a href="{{ route('dashboard') }}" class="btn-primary px-4 py-2.5 text-xs sm:text-sm">В кабинет</a>
+                <a href="{{ route('dashboard') }}" class="group inline-flex h-10 items-center gap-3 rounded-full border border-ink/15 pl-5 pr-1 text-xs font-semibold transition hover:border-ink/30">
+                    В кабинет
+                    <span class="grid h-8 w-8 place-items-center rounded-full bg-ink text-paper transition group-hover:bg-brand group-hover:text-white">
+                        <x-icon name="arrow-up-right" class="h-3.5 w-3.5" />
+                    </span>
+                </a>
             @else
-                <a href="{{ route('login') }}" class="btn-primary px-4 py-2.5 text-xs sm:text-sm">
-                    <span class="grid h-5 w-5 place-items-center rounded-md bg-[#FC3F1D] text-[11px] font-extrabold text-white">Я</span>
+                <a href="{{ route('login') }}" class="group inline-flex h-10 items-center gap-3 rounded-full border border-ink/15 pl-5 pr-1 text-xs font-semibold transition hover:border-ink/30">
                     Войти
+                    <span class="grid h-8 w-8 place-items-center rounded-full bg-ink text-paper transition group-hover:bg-brand group-hover:text-white">
+                        <x-icon name="arrow-up-right" class="h-3.5 w-3.5" />
+                    </span>
                 </a>
             @endauth
+
+            <button type="button" @click="menu = !menu" class="grid h-10 w-10 place-items-center rounded-full border border-line text-ink lg:hidden" :aria-expanded="menu.toString()" aria-label="Меню">
+                <x-icon name="menu" x-show="!menu" class="h-4 w-4" />
+                <x-icon name="close" x-show="menu" x-cloak class="h-4 w-4" />
+            </button>
         </div>
+    </div>
+
+    <div x-show="menu" x-cloak x-transition.opacity class="border-t border-line bg-paper px-5 py-4 lg:hidden">
+        <nav class="grid gap-1" aria-label="Мобильная навигация">
+            @foreach([['#how', '01', 'Как работает'], ['#modules', '02', 'Модули'], ['#diagnostics', '03', 'Диагностика'], ['#principles', '04', 'Принципы'], ['#guide', '05', 'Маршрут']] as [$href, $number, $label])
+                <a href="{{ $href }}" @click="menu = false" class="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold text-ink-soft transition hover:bg-surface">
+                    <span>{{ $label }}</span>
+                    <span class="font-mono text-[10px] text-muted">{{ $number }}</span>
+                </a>
+            @endforeach
+        </nav>
     </div>
 </header>
 
-<main>
-    <section class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-24">
-        <div>
-            <span class="chip border-brand/20 bg-brand-soft/70 text-brand-deep">
-                <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
-                {{ tone('home.hero.badge') }}
-            </span>
-
-            <h1 class="mt-5 text-balance text-4xl font-extrabold leading-[1.04] tracking-[-0.04em] text-ink sm:text-5xl lg:text-6xl">
-                {{ tone('home.hero.title_lead') }}<br>
-                <span class="inline-block whitespace-nowrap text-brand">{{ tone('home.hero.title_accent') }}</span>
-            </h1>
-
-            <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-                {{ tone('home.hero.lead') }}
-            </p>
-
-            <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-                <a href="{{ route('login') }}" class="btn-primary px-6 py-3.5">
-                    {{ tone('home.hero.cta') }}
-                    <x-icon name="arrow-right" class="h-4 w-4" />
-                </a>
-                <a href="#modules" class="btn-secondary px-6 py-3.5">{{ tone('home.hero.secondary') }}</a>
-            </div>
-
-            <div class="mt-9 grid max-w-lg grid-cols-3 gap-3">
-                <div class="rounded-2xl border border-line/80 bg-surface/60 px-4 py-3">
-                    <p class="text-2xl font-extrabold tracking-tight text-ink">{{ $moduleCount }}</p>
-                    <p class="mt-0.5 text-[11px] font-semibold text-muted">модулей</p>
-                </div>
-                <div class="rounded-2xl border border-line/80 bg-surface/60 px-4 py-3">
-                    <p class="text-2xl font-extrabold tracking-tight text-ink">{{ $trainerCount }}</p>
-                    <p class="mt-0.5 text-[11px] font-semibold text-muted">тренажёра</p>
-                </div>
-                <div class="rounded-2xl border border-line/80 bg-surface/60 px-4 py-3">
-                    <p class="text-2xl font-extrabold tracking-tight text-ink">{{ $eiFormatsCount }}</p>
-                    <p class="mt-0.5 text-[11px] font-semibold text-muted">формата ЭИ</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div class="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand/10 via-transparent to-coral/10 blur-2xl"></div>
-
-            <div class="card rotate-[-1.2deg] p-5">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">{{ tone('home.preview.progress') }}</p>
-                        <p class="mt-1 text-lg font-extrabold tracking-tight">Неделя 2</p>
-                    </div>
-                    <span class="chip border-mint/20 bg-mint-soft text-mint-ink">
-                        <x-icon name="flame" class="h-3.5 w-3.5" /> {{ tone('home.preview.streak') }}
+<main id="main" class="pt-16 lg:pt-[72px]">
+    <section class="relative mx-auto max-w-[1440px] px-5 pb-14 pt-12 sm:px-8 sm:pt-16 lg:pb-24 lg:pt-20">
+        <div class="grid gap-12 lg:grid-cols-[1.22fr_0.78fr] lg:items-center lg:gap-10">
+            <div>
+                <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted" data-reveal>
+                    <span class="flex items-center gap-2">
+                        <span class="vk-dot h-1.5 w-1.5 rounded-full bg-brand"></span>
+                        {{ tone('home.hero.badge') }}
                     </span>
+                    <span class="h-px w-8 bg-line"></span>
+                    <span>01 / 06</span>
                 </div>
 
-                <div class="mt-5 grid grid-cols-3 gap-2">
-                    <div class="flex flex-col items-center rounded-2xl bg-paper/80 py-3">
-                        <x-progress-ring :value="72" :size="58" :stroke="5" color="#2D5BFF" />
-                        <p class="mt-1 text-[10px] font-bold text-muted">Понимание</p>
+                <h1 class="mt-7 text-balance text-[clamp(3rem,11.5vw,8.6rem)] font-extrabold leading-[0.9] tracking-[-0.06em] text-ink" data-reveal>
+                    {{ tone('home.hero.title_lead') }}<br>
+                    <span class="font-serif-display font-normal italic tracking-[-0.035em] text-brand">{{ tone('home.hero.title_accent') }}</span>
+                </h1>
+
+                <div class="mt-8 grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" data-reveal>
+                    <p class="max-w-lg text-base leading-relaxed text-ink-soft sm:text-lg">
+                        {{ tone('home.hero.lead') }}
+                    </p>
+                    <div class="flex flex-col items-start gap-2 sm:items-end">
+                        <a href="{{ route('login') }}" class="btn-primary h-12 px-6">
+                            {{ tone('home.hero.cta') }}
+                            <x-icon name="arrow-right" class="h-4 w-4" />
+                        </a>
+                        <a href="#how" class="inline-flex items-center gap-2 px-1 py-2 text-xs font-semibold text-muted transition hover:text-ink">
+                            {{ tone('home.hero.secondary') }}
+                            <x-icon name="chevron-down" class="h-3.5 w-3.5" />
+                        </a>
                     </div>
-                    <div class="flex flex-col items-center rounded-2xl bg-paper/80 py-3">
-                        <x-progress-ring :value="58" :size="58" :stroke="5" color="#FF6B4A" />
-                        <p class="mt-1 text-[10px] font-bold text-muted">Управление</p>
+                </div>
+            </div>
+
+            <div class="relative" data-reveal="scale">
+                <div class="relative overflow-hidden rounded-[1.75rem] border border-line bg-paper-deep">
+                    <x-photo path="media/photos/hero-campus.jpg" credit="none" class="aspect-[4/5] w-full sm:aspect-[16/11] lg:aspect-[4/5]" img-class="h-full w-full object-cover" loading="eager" />
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"></div>
+                    <div class="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/25 bg-ink/25 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-white/90 backdrop-blur">
+                        <span class="h-1.5 w-1.5 rounded-full bg-mint"></span>
+                        пространство / 2026
                     </div>
-                    <div class="flex flex-col items-center rounded-2xl bg-paper/80 py-3">
-                        <x-progress-ring :value="81" :size="58" :stroke="5" color="#2BB673" />
-                        <p class="mt-1 text-[10px] font-bold text-muted">Мотивация</p>
+                    <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 text-white">
+                        <p class="max-w-[15rem] text-sm font-semibold leading-snug">Эмоции — это информация.<br>Учимся её замечать.</p>
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 backdrop-blur">
+                            <x-icon name="arrow-up-right" class="h-4 w-4" />
+                        </span>
                     </div>
                 </div>
 
-                <div class="mt-4 rounded-2xl border border-line/80 bg-surface p-4">
-                    <div class="flex items-start justify-between gap-3">
+                <div class="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+                    @foreach([
+                        ['value' => str_pad((string) $moduleCount, 2, '0', STR_PAD_LEFT), 'label' => 'модулей'],
+                        ['value' => $trainerCount, 'label' => 'тренажёров'],
+                        ['value' => $eiFormatsCount, 'label' => 'формата ЭИ'],
+                        ['value' => '18', 'label' => 'презентаций'],
+                    ] as $stat)
+                        <div class="bg-paper px-3 py-3.5">
+                            <p class="text-2xl font-extrabold tracking-tight">{{ $stat['value'] }}</p>
+                            <p class="mt-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">{{ $stat['label'] }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="overflow-hidden border-y border-line py-3.5">
+        <div class="vk-marquee flex w-max items-center gap-7 font-mono text-[10px] uppercase tracking-[0.26em] text-muted">
+            @foreach([1, 2] as $pass)
+                <div class="flex shrink-0 items-center gap-7" @if($pass === 2) aria-hidden="true" @endif>
+                    @foreach($marquee as $index => $word)
+                        <span class="flex items-center gap-7">
+                            {{ $word }}
+                            <span class="text-amber">✦</span>
+                        </span>
+                    @endforeach
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    <section id="how" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+        <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div data-reveal>
+                <p class="section-eyebrow">02 — как это работает</p>
+                <h2 class="mt-4 text-4xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-5xl">
+                    Три шага,<br>а не «пройдите курс»
+                </h2>
+                <p class="mt-5 max-w-md text-sm leading-relaxed text-muted">
+                    {{ tone('home.how.lead') }}
+                </p>
+                <a href="#modules" class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-ink transition hover:text-brand">
+                    Посмотреть, что внутри
+                    <x-icon name="arrow-right" class="h-3.5 w-3.5" />
+                </a>
+            </div>
+
+            <div class="border-t border-line">
+                @foreach([
+                    ['n' => '01', 'icon' => 'chart', 'title' => tone('home.how.step1.title'), 'text' => tone('home.how.step1.text')],
+                    ['n' => '02', 'icon' => 'target', 'title' => tone('home.how.step2.title'), 'text' => tone('home.how.step2.text')],
+                    ['n' => '03', 'icon' => 'sparkles', 'title' => tone('home.how.step3.title'), 'text' => tone('home.how.step3.text')],
+                ] as $step)
+                    <article class="group grid grid-cols-[auto_1fr] items-start gap-5 border-b border-line py-7 sm:grid-cols-[64px_1fr_auto] sm:items-center sm:gap-8" data-reveal>
+                        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{{ $step['n'] }}</span>
                         <div>
-                            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{{ tone('home.preview.today') }}</p>
-                            <p class="mt-1 text-sm font-extrabold">{{ tone('home.preview.task') }}</p>
-                            <p class="mt-1 text-xs text-muted">{{ tone('home.preview.meta') }}</p>
+                            <h3 class="text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">{{ \Illuminate\Support\Str::after($step['title'], '. ') }}</h3>
+                            <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">{{ $step['text'] }}</p>
                         </div>
-                        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-brand text-white">
-                            <x-icon name="play" class="h-4 w-4" />
+                        <span class="hidden h-12 w-12 place-items-center rounded-full border border-line text-muted transition group-hover:border-ink/20 group-hover:text-brand sm:grid">
+                            <x-icon :name="$step['icon']" class="h-4 w-4" />
                         </span>
-                    </div>
-                    <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-paper-deep">
-                        <div class="h-full w-2/3 rounded-full bg-brand"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card relative mt-4 w-full max-w-sm rotate-[2deg] p-4 sm:ml-6">
-                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{{ tone('home.preview.note') }}</p>
-                <p class="mt-1.5 text-xs leading-relaxed text-ink-soft">{{ tone('home.preview.note_text') }}</p>
-                <div class="mt-2 flex items-center gap-1.5 text-[10px] font-bold text-mint-ink">
-                    <x-icon name="check-circle" class="h-3.5 w-3.5" /> дневник
-                </div>
+                    </article>
+                @endforeach
             </div>
         </div>
     </section>
 
-    <section class="mx-auto max-w-6xl px-5 pb-4 sm:px-8">
-        <div class="overflow-hidden rounded-[2rem] border border-line/60 bg-surface/40">
-            <div class="relative">
-                <x-photo path="media/photos/hero-campus.jpg" credit="none" class="h-64 sm:h-80" img-class="h-full w-full object-cover" loading="eager" />
-                <div class="absolute inset-0 bg-gradient-to-t from-inverse/80 via-inverse/25 to-transparent"></div>
-                <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                    <p class="max-w-2xl text-lg font-extrabold leading-snug text-white sm:text-2xl">{{ tone('home.quote') }}</p>
-                    @if($heroPhoto)
-                        <p class="mt-2 text-[10px] font-semibold text-white/60">
-                            Фото:
-                            <a href="{{ $heroPhoto['author_url'] }}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 hover:text-white">{{ $heroPhoto['author'] }}</a>
-                            /
-                            <a href="{{ $heroPhoto['source_url'] }}" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 underline-offset-2 hover:text-white">{{ $heroPhoto['source'] }}</a>
-                        </p>
-                    @endif
-                </div>
+    <section class="relative overflow-hidden border-y border-line">
+        <x-photo path="media/photos/students-smiling.jpg" credit="none" class="h-[58vh] min-h-[420px] w-full sm:h-[64vh]" img-class="h-full w-full object-cover" />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/10"></div>
+        <div class="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-10 sm:px-8 sm:pb-14">
+            <p class="max-w-4xl font-serif-display text-2xl leading-[1.15] text-white sm:text-4xl lg:text-5xl" data-reveal>
+                {{ tone('home.quote') }}
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-white/60">
+                <span>Вектор / манифест</span>
+                <span class="h-px w-8 bg-white/25"></span>
+                @if($quotePhoto)
+                    <a href="{{ $quotePhoto['author_url'] }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">Фото: {{ $quotePhoto['author'] }}</a>
+                    <span>/</span>
+                    <a href="{{ $quotePhoto['source_url'] }}" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">{{ $quotePhoto['source'] }}</a>
+                @endif
             </div>
         </div>
     </section>
 
-    <section id="how" class="border-y border-line/60 bg-surface/40">
-        <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <section id="modules" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+        <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end" data-reveal>
             <div class="max-w-2xl">
-                <p class="section-eyebrow">{{ tone('home.how.eyebrow') }}</p>
-                <h2 class="section-title mt-2">{{ tone('home.how.title') }}</h2>
-                <p class="mt-3 text-sm leading-relaxed text-muted">{{ tone('home.how.lead') }}</p>
+                <p class="section-eyebrow">03 — пять модулей</p>
+                <h2 class="mt-4 text-4xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-5xl">{{ tone('home.modules.title') }}</h2>
+                <p class="mt-5 max-w-lg text-sm leading-relaxed text-muted">{{ tone('home.modules.lead') }}</p>
             </div>
-
-            <div class="mt-9 grid gap-4 md:grid-cols-3">
-                <div class="card overflow-hidden p-6">
-                    <div class="-mx-6 -mt-6 mb-5 h-28 overflow-hidden">
-                        <x-photo path="media/photos/exam-writing.jpg" credit="none" class="h-full" img-class="h-full w-full object-cover" />
-                    </div>
-                    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand-soft text-brand-deep"><x-icon name="chart" /></span>
-                    <h3 class="mt-4 text-lg font-extrabold">{{ tone('home.how.step1.title') }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-muted">{{ tone('home.how.step1.text') }}</p>
-                </div>
-                <div class="card overflow-hidden p-6">
-                    <div class="-mx-6 -mt-6 mb-5 h-28 overflow-hidden">
-                        <x-photo path="media/photos/workshop.jpg" credit="none" class="h-full" img-class="h-full w-full object-cover" />
-                    </div>
-                    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-coral-soft text-coral"><x-icon name="target" /></span>
-                    <h3 class="mt-4 text-lg font-extrabold">{{ tone('home.how.step2.title') }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-muted">{{ tone('home.how.step2.text') }}</p>
-                </div>
-                <div class="card overflow-hidden p-6">
-                    <div class="-mx-6 -mt-6 mb-5 h-28 overflow-hidden">
-                        <x-photo path="media/photos/notes.jpg" credit="none" class="h-full" img-class="h-full w-full object-cover" />
-                    </div>
-                    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-mint-soft text-mint-ink"><x-icon name="sparkles" /></span>
-                    <h3 class="mt-4 text-lg font-extrabold">{{ tone('home.how.step3.title') }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-muted">{{ tone('home.how.step3.text') }}</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="modules" class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div class="max-w-2xl">
-                <p class="section-eyebrow">{{ tone('home.modules.eyebrow') }}</p>
-                <h2 class="section-title mt-2">{{ tone('home.modules.title') }}</h2>
-                <p class="mt-3 text-sm leading-relaxed text-muted">{{ tone('home.modules.lead') }}</p>
-            </div>
-            <a href="{{ route('login') }}" class="btn-secondary shrink-0">{{ tone('home.modules.cta') }}</a>
+            <a href="{{ route('login') }}" class="btn-secondary shrink-0 px-5 py-3 text-xs">
+                {{ tone('home.modules.cta') }}
+                <x-icon name="arrow-up-right" class="h-3.5 w-3.5" />
+            </a>
         </div>
 
-        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 border-t border-line">
             @foreach($modules as $module)
-                @php $c = $palette[$module->color] ?? $palette['blue']; @endphp
-                <article class="card group relative overflow-hidden p-6 transition hover:-translate-y-0.5 hover:shadow-soft">
-                    <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full {{ $c['soft'] }} opacity-70"></div>
-                    @if($module->cover_path)
-                        <div class="-mx-6 -mt-6 mb-5 h-32 overflow-hidden">
-                            <x-photo :path="$module->cover_path" credit="overlay" class="h-full" img-class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                <a href="{{ route('login') }}" class="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-line py-5 transition hover:bg-surface/50 sm:grid-cols-[56px_1fr_auto_auto] sm:gap-6 sm:py-6" data-reveal>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <div class="flex min-w-0 items-center gap-4">
+                        <div class="hidden h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-line sm:block">
+                            <x-photo :path="$module->cover_path" credit="none" class="h-full" img-class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]" />
                         </div>
-                    @endif
-                    <div class="relative">
-                        <span class="grid h-11 w-11 place-items-center rounded-2xl {{ $c['soft'] }} {{ $c['text'] }}">
-                            <x-icon :name="$module->icon ?: 'sparkles'" />
-                        </span>
-                        <h3 class="mt-4 text-lg font-extrabold">{{ $module->title }}</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-muted">{{ $module->subtitle }}</p>
-                        <div class="mt-5 flex items-center justify-between">
-                            <span class="chip">{{ $module->trainers_count }} {{ \App\Support\Text::plural($module->trainers_count, 'тренажёр', 'тренажёра', 'тренажёров') }}</span>
-                            <span class="grid h-8 w-8 place-items-center rounded-full border {{ $c['line'] }} {{ $c['text'] }} transition group-hover:bg-surface">
-                                <x-icon name="chevron-right" class="h-4 w-4" />
-                            </span>
+                        <div class="min-w-0">
+                            <h3 class="truncate text-xl font-extrabold tracking-[-0.025em] transition group-hover:text-brand sm:text-2xl">{{ $module->title }}</h3>
+                            <p class="mt-0.5 truncate text-xs leading-relaxed text-muted">{{ $module->subtitle }}</p>
                         </div>
                     </div>
-                </article>
+                    <span class="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:block">{{ $module->trainers_count }} упражнений</span>
+                    <span class="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                        <x-icon name="arrow-right" class="h-4 w-4" />
+                    </span>
+                </a>
             @endforeach
 
-            <article class="relative overflow-hidden rounded-3xl bg-inverse p-6 text-white">
-                <div class="absolute inset-0">
-                    <x-photo path="media/photos/portrait-neutral.jpg" credit="none" class="h-full" img-class="h-full w-full object-cover opacity-35" />
-                </div>
-                <div class="absolute inset-0 bg-gradient-to-t from-inverse via-inverse/85 to-inverse/30"></div>
-                <div class="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5"></div>
-                <div class="relative">
-                    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-white"><x-icon name="camera" /></span>
-                    <h3 class="mt-4 text-lg font-extrabold">{{ tone('home.camera.title') }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-white/60">{{ tone('home.camera.text') }}</p>
-                    <div class="mt-5 flex items-center gap-2 text-[11px] font-bold text-white/80">
-                        <span class="h-1.5 w-1.5 rounded-full bg-mint"></span> {{ tone('home.camera.tag') }}
+            <div class="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-line bg-ink px-4 py-5 text-paper sm:grid-cols-[56px_1fr_auto_auto] sm:gap-6 sm:px-5 sm:py-6" data-reveal>
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">06</span>
+                <div class="flex min-w-0 items-center gap-4">
+                    <div class="hidden h-14 w-20 shrink-0 overflow-hidden rounded-xl border border-white/15 sm:block">
+                        <x-photo path="media/photos/portrait-neutral.jpg" credit="none" class="h-full" img-class="h-full w-full object-cover opacity-70" />
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="truncate text-xl font-extrabold tracking-[-0.025em] sm:text-2xl">{{ tone('home.camera.title') }}</h3>
+                        <p class="mt-0.5 truncate text-xs leading-relaxed text-white/55">{{ tone('home.camera.text') }}</p>
                     </div>
                 </div>
-            </article>
+                <span class="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 sm:block">{{ tone('home.camera.tag') }}</span>
+                <span class="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/70">
+                    <x-icon name="camera" class="h-4 w-4" />
+                </span>
+            </div>
         </div>
     </section>
 
-    <section id="diagnostics" class="border-y border-line/60 bg-inverse text-white">
-        <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-            <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-white/80">{{ tone('home.diag.eyebrow') }}</p>
-                    <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ tone('home.diag.title') }}</h2>
-                    <p class="mt-4 text-sm leading-relaxed text-white/80">
-                        {{ tone('home.diag.lead') }}
-                    </p>
+    <section id="diagnostics" class="bg-ink text-paper">
+        <div class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+            <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+                <div data-reveal>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">04 — диагностика</p>
+                    <h2 class="mt-4 text-4xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-5xl">{{ tone('home.diag.title') }}</h2>
+                    <p class="mt-5 max-w-md text-sm leading-relaxed text-white/60">{{ tone('home.diag.lead') }}</p>
                     <div class="mt-6 flex flex-wrap gap-2">
-                        <span class="rounded-full border border-white/15 px-3 py-1.5 text-[11px] font-bold text-white/80">без самоотчёта</span>
-                        <span class="rounded-full border border-white/15 px-3 py-1.5 text-[11px] font-bold text-white/80">ключ на сервере</span>
-                        <span class="rounded-full border border-white/15 px-3 py-1.5 text-[11px] font-bold text-white/80">пилот и анализ заданий</span>
+                        @foreach(['без самоотчёта', 'ключ на сервере', 'пилот и анализ заданий'] as $tag)
+                            <span class="rounded-full border border-white/15 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-white/60">{{ $tag }}</span>
+                        @endforeach
                     </div>
                 </div>
 
-                <div class="grid gap-3">
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
-                        <div class="flex items-center justify-between">
-                            <p class="font-extrabold">A. Полный профиль</p>
-                            <span class="text-[11px] font-bold text-white/80">44 задания · 25–30 мин</span>
+                <div class="border-t border-white/15">
+                    @foreach([
+                        ['n' => 'A', 'title' => 'Полный профиль', 'meta' => '44 задания · 25–30 мин', 'text' => 'Четыре ветви ЭИ, сцены и смеси эмоций, экспертный ключ. Максимальная глубина.'],
+                        ['n' => 'B', 'title' => 'Кейсы СПО', 'meta' => '20 кейсов · 15–20 мин', 'text' => 'Практика, мастер, группа, работодатель. Ближе к реальным ситуациям.'],
+                        ['n' => 'C', 'title' => 'Экспресс-ЭИ', 'meta' => '24 задания · 12–15 мин', 'text' => 'Восприятие и понимание эмоций. Быстрый срез для повторных замеров.'],
+                    ] as $test)
+                        <div class="group grid grid-cols-[auto_1fr_auto] items-start gap-5 border-b border-white/15 py-6 sm:gap-8 sm:py-7" data-reveal>
+                            <span class="font-serif-display text-4xl italic leading-none text-white/35 transition group-hover:text-amber sm:text-5xl">{{ $test['n'] }}</span>
+                            <div>
+                                <h3 class="text-xl font-extrabold sm:text-2xl">{{ $test['title'] }}</h3>
+                                <p class="mt-1 max-w-md text-xs leading-relaxed text-white/55">{{ $test['text'] }}</p>
+                            </div>
+                            <span class="pt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/60 sm:text-[10px]">{{ $test['meta'] }}</span>
                         </div>
-                        <p class="mt-1.5 text-xs leading-relaxed text-white/80">Четыре ветви ЭИ, сцены и смеси эмоций, экспертный ключ. Максимальная глубина.</p>
-                    </div>
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
-                        <div class="flex items-center justify-between">
-                            <p class="font-extrabold">B. Кейсы СПО</p>
-                            <span class="text-[11px] font-bold text-white/80">20 кейсов · 15–20 мин</span>
-                        </div>
-                        <p class="mt-1.5 text-xs leading-relaxed text-white/80">Практика, мастер, группа, работодатель. Ближе к реальным ситуациям.</p>
-                    </div>
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
-                        <div class="flex items-center justify-between">
-                            <p class="font-extrabold">C. Экспресс-ЭИ</p>
-                            <span class="text-[11px] font-bold text-white/80">24 задания · 12–15 мин</span>
-                        </div>
-                        <p class="mt-1.5 text-xs leading-relaxed text-white/80">Восприятие и понимание эмоций. Быстрый срез для повторных замеров.</p>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="principles" class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-                <p class="section-eyebrow">{{ tone('home.principles.eyebrow') }}</p>
-                <h2 class="section-title mt-2">{{ tone('home.principles.title') }}</h2>
-                <p class="mt-3 text-sm leading-relaxed text-muted">{{ tone('home.principles.lead') }}</p>
+    <section id="principles" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div data-reveal>
+                <p class="section-eyebrow">05 — принципы</p>
+                <h2 class="mt-4 text-4xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-5xl">{{ tone('home.principles.title') }}</h2>
+                <p class="mt-5 max-w-md text-sm leading-relaxed text-muted">{{ tone('home.principles.lead') }}</p>
             </div>
-            <div class="grid gap-3 sm:grid-cols-2">
-                <div class="card p-5">
-                    <x-icon name="shield" class="h-5 w-5 text-brand" />
-                    <h3 class="mt-3 text-sm font-extrabold">{{ tone('home.principles.1.title') }}</h3>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">{{ tone('home.principles.1.text') }}</p>
-                </div>
-                <div class="card p-5">
-                    <x-icon name="target" class="h-5 w-5 text-coral" />
-                    <h3 class="mt-3 text-sm font-extrabold">{{ tone('home.principles.2.title') }}</h3>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">{{ tone('home.principles.2.text') }}</p>
-                </div>
-                <div class="card p-5">
-                    <x-icon name="camera" class="h-5 w-5 text-lilac" />
-                    <h3 class="mt-3 text-sm font-extrabold">{{ tone('home.principles.3.title') }}</h3>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">{{ tone('home.principles.3.text') }}</p>
-                </div>
-                <div class="card p-5">
-                    <x-icon name="sparkles" class="h-5 w-5 text-mint-ink" />
-                    <h3 class="mt-3 text-sm font-extrabold">{{ tone('home.principles.4.title') }}</h3>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">{{ tone('home.principles.4.text') }}</p>
-                </div>
+
+            <div class="grid border-l border-t border-line sm:grid-cols-2">
+                @foreach([
+                    ['icon' => 'shield', 'title' => tone('home.principles.1.title'), 'text' => tone('home.principles.1.text')],
+                    ['icon' => 'target', 'title' => tone('home.principles.2.title'), 'text' => tone('home.principles.2.text')],
+                    ['icon' => 'camera', 'title' => tone('home.principles.3.title'), 'text' => tone('home.principles.3.text')],
+                    ['icon' => 'sparkles', 'title' => tone('home.principles.4.title'), 'text' => tone('home.principles.4.text')],
+                ] as $index => $principle)
+                    <article class="border-b border-r border-line p-6 sm:p-7" data-reveal>
+                        <div class="flex items-center justify-between">
+                            <x-icon :name="$principle['icon']" class="h-5 w-5 text-brand" />
+                            <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">0{{ $index + 1 }}</span>
+                        </div>
+                        <h3 class="mt-5 text-base font-extrabold">{{ $principle['title'] }}</h3>
+                        <p class="mt-2 text-xs leading-relaxed text-muted">{{ $principle['text'] }}</p>
+                    </article>
+                @endforeach
             </div>
         </div>
     </section>
 
-    <section id="guide" class="scroll-mt-20 border-y border-line/60 bg-surface/40">
-        <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <section id="guide" class="scroll-mt-24 border-y border-line bg-surface/40">
+        <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-24">
+            <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end" data-reveal>
                 <div class="max-w-2xl">
-                    <p class="section-eyebrow">{{ tone('home.guide.eyebrow') }}</p>
-                    <h2 class="section-title mt-2">{{ tone('home.guide.title') }}</h2>
+                    <p class="section-eyebrow">06 — маршрут</p>
+                    <h2 class="mt-4 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">{{ tone('home.guide.title') }}</h2>
                     <p class="mt-3 text-sm leading-relaxed text-muted">{{ tone('home.guide.lead') }}</p>
                 </div>
-                <a href="{{ auth()->check() ? route('tests.index') : route('login') }}" class="btn-primary shrink-0">{{ tone('home.modules.cta') }}</a>
+                <a href="{{ auth()->check() ? route('tests.index') : route('login') }}" class="btn-primary shrink-0 px-5 py-3 text-xs">
+                    Начать
+                    <x-icon name="arrow-right" class="h-3.5 w-3.5" />
+                </a>
             </div>
 
-            <div class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-10 grid gap-x-8 gap-y-0 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
                 @foreach([
-                    ['n' => '01', 'icon' => 'chart', 'title' => tone('dashboard.guide.step1.title'), 'text' => tone('dashboard.guide.step1.text')],
-                    ['n' => '02', 'icon' => 'play', 'title' => tone('dashboard.guide.step2.title'), 'text' => tone('dashboard.guide.step2.text')],
-                    ['n' => '03', 'icon' => 'sparkles', 'title' => tone('dashboard.guide.step3.title'), 'text' => tone('dashboard.guide.step3.text')],
-                    ['n' => '04', 'icon' => 'camera', 'title' => tone('dashboard.guide.step4.title'), 'text' => tone('dashboard.guide.step4.text')],
-                    ['n' => '05', 'icon' => 'calendar', 'title' => tone('dashboard.guide.step5.title'), 'text' => tone('dashboard.guide.step5.text')],
-                    ['n' => '06', 'icon' => 'target', 'title' => tone('dashboard.guide.step6.title'), 'text' => tone('dashboard.guide.step6.text')],
+                    ['n' => '01', 'title' => tone('dashboard.guide.step1.title'), 'text' => tone('dashboard.guide.step1.text')],
+                    ['n' => '02', 'title' => tone('dashboard.guide.step2.title'), 'text' => tone('dashboard.guide.step2.text')],
+                    ['n' => '03', 'title' => tone('dashboard.guide.step3.title'), 'text' => tone('dashboard.guide.step3.text')],
+                    ['n' => '04', 'title' => tone('dashboard.guide.step4.title'), 'text' => tone('dashboard.guide.step4.text')],
+                    ['n' => '05', 'title' => tone('dashboard.guide.step5.title'), 'text' => tone('dashboard.guide.step5.text')],
+                    ['n' => '06', 'title' => tone('dashboard.guide.step6.title'), 'text' => tone('dashboard.guide.step6.text')],
                 ] as $step)
-                    <div class="card p-5">
-                        <div class="flex items-center justify-between">
-                            <span class="grid h-10 w-10 place-items-center rounded-2xl bg-brand-soft text-brand-deep">
-                                <x-icon :name="$step['icon']" class="h-4 w-4" />
-                            </span>
-                            <span class="text-[10px] font-extrabold tracking-[0.16em] text-muted">{{ $step['n'] }}</span>
+                    <div class="border-b border-line py-6" data-reveal>
+                        <div class="flex items-center gap-3">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{{ $step['n'] }}</span>
+                            <span class="h-px flex-1 bg-line"></span>
                         </div>
-                        <p class="mt-3 text-sm font-extrabold">{{ $step['title'] }}</p>
-                        <p class="mt-1 text-xs leading-relaxed text-muted">{{ $step['text'] }}</p>
+                        <h3 class="mt-4 text-sm font-extrabold">{{ $step['title'] }}</h3>
+                        <p class="mt-2 text-xs leading-relaxed text-muted">{{ $step['text'] }}</p>
                     </div>
                 @endforeach
             </div>
-
-            <p class="mt-5 text-xs font-semibold text-muted">{{ tone('home.guide.note') }}</p>
+            <p class="mt-5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">{{ tone('home.guide.note') }}</p>
         </div>
     </section>
 
-    <section class="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
-        <div class="relative overflow-hidden rounded-[2rem] bg-brand px-6 py-10 text-white sm:px-10 sm:py-14">
-            <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10"></div>
-            <div class="absolute bottom-0 right-1/4 h-32 w-32 rounded-full bg-white/5"></div>
-            <div class="relative max-w-2xl">
-                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-white">{{ tone('home.cta.eyebrow') }}</p>
-                <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ tone('home.cta.title') }}</h2>
-                <p class="mt-3 text-sm leading-relaxed text-white">{{ tone('home.cta.lead') }}</p>
-                <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-extrabold text-slate-900 transition hover:bg-white/90">
+    <section class="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28">
+        <div class="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-paper sm:px-12 sm:py-20" data-reveal>
+            <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10"></div>
+            <div class="pointer-events-none absolute -bottom-32 right-1/3 h-72 w-72 rounded-full border border-white/10"></div>
+            <div class="relative max-w-3xl">
+                <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">{{ tone('home.cta.eyebrow') }}</p>
+                <h2 class="mt-4 text-4xl font-extrabold leading-[0.98] tracking-[-0.045em] sm:text-5xl">{{ tone('home.cta.title') }}</h2>
+                <p class="mt-5 max-w-lg text-sm leading-relaxed text-white/60">{{ tone('home.cta.lead') }}</p>
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="{{ route('login') }}" class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-paper px-6 text-sm font-bold text-ink transition hover:bg-brand hover:text-white">
                         {{ tone('home.cta.button') }}
                         <x-icon name="arrow-right" class="h-4 w-4" />
                     </a>
-                    <a href="#modules" class="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">
+                    <a href="#modules" class="inline-flex h-12 items-center justify-center rounded-full border border-white/20 px-6 text-sm font-semibold text-white/80 transition hover:border-white/40 hover:text-white">
                         {{ tone('home.cta.secondary') }}
                     </a>
                 </div>
@@ -442,20 +436,69 @@
     </section>
 </main>
 
-<footer class="border-t border-line/60 bg-surface/40">
-    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <div class="flex items-center gap-3">
-            <x-logo compact />
-            <span>© {{ date('Y') }} Вектор. Педагогический инструмент.</span>
+<footer class="border-t border-line bg-surface/30">
+    <div class="mx-auto max-w-[1440px] px-5 py-12 sm:px-8">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+            <div>
+                <x-logo />
+                <p class="mt-4 max-w-xs text-xs leading-relaxed text-muted">Цифровой тренажёр мотивации и эмоционального интеллекта для студентов СПО. Педагогический инструмент, а не психологическая диагностика.</p>
+            </div>
+            <div>
+                <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">Разделы</p>
+                <div class="mt-3 grid gap-2 text-xs font-semibold">
+                    <a href="#how" class="text-ink-soft transition hover:text-ink">Как работает</a>
+                    <a href="#modules" class="text-ink-soft transition hover:text-ink">Модули</a>
+                    <a href="#diagnostics" class="text-ink-soft transition hover:text-ink">Диагностика</a>
+                    <a href="#guide" class="text-ink-soft transition hover:text-ink">Маршрут</a>
+                </div>
+            </div>
+            <div>
+                <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">Документы</p>
+                <div class="mt-3 grid gap-2 text-xs font-semibold">
+                    <a href="{{ route('privacy') }}" class="text-ink-soft transition hover:text-ink">Политика обработки данных</a>
+                    <a href="{{ route('credits') }}" class="text-ink-soft transition hover:text-ink">Фото и лицензии</a>
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="text-ink-soft transition hover:text-ink">Личный кабинет</a>
+                    @else
+                        <a href="{{ route('login') }}" class="text-ink-soft transition hover:text-ink">Вход</a>
+                    @endauth
+                </div>
+            </div>
         </div>
-        <div class="flex flex-wrap gap-4">
-            <a href="{{ route('credits') }}" class="hover:text-ink">Фото и лицензии</a>
-            <span>Не является психологической диагностикой</span>
-            <span>Данные — на российском хостинге</span>
+        <div class="mt-10 flex flex-col gap-3 border-t border-line pt-5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-1">
+                <span>© {{ date('Y') }} Вектор</span>
+                <x-easter-star :egg="1" />
+            </div>
+            <div class="flex flex-wrap gap-4">
+                <span>Данные — на российском хостинге</span>
+                <span>Сделано для СПО</span>
+            </div>
         </div>
     </div>
 </footer>
 
+@if(app()->isLocal())
+    @if(request()->boolean('preview'))
+        <style>
+            [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+        </style>
+    @endif
+    <script nonce="{{ request()->attributes->get('csp_nonce') }}">
+        (() => {
+            const section = new URLSearchParams(window.location.search).get('scroll');
+
+            if (!section) {
+                return;
+            }
+
+            document.documentElement.style.scrollBehavior = 'auto';
+            requestAnimationFrame(() => {
+                document.getElementById(section)?.scrollIntoView({ block: 'start' });
+            });
+        })();
+    </script>
+@endif
 <x-preference-modal />
 </body>
 </html>

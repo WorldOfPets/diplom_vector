@@ -9,7 +9,10 @@
             <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ tone('theory.index.title') }}</h1>
             <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{{ tone('theory.index.lead') }}</p>
         </div>
-        <span class="chip shrink-0">{{ $stepsDone }}/{{ $stepsTotal }} шагов · 3 на материал</span>
+        <div class="flex shrink-0 items-center gap-2">
+            <span class="chip">{{ $stepsDone }}/{{ $stepsTotal }} шагов · 3 на материал</span>
+            <x-easter-star :egg="4" />
+        </div>
     </div>
 
     <div class="mt-4 flex flex-wrap gap-2">

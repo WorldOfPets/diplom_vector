@@ -28,7 +28,13 @@
             </p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+            @if($easterEggsFound !== null)
+                <a href="{{ route('easter-eggs.index') }}" class="flex items-center gap-2 rounded-2xl border border-amber/20 bg-amber-soft px-3.5 py-2.5 text-amber-ink transition hover:border-amber/40" title="Секретная коллекция">
+                    <span class="text-sm">★</span>
+                    <span class="text-sm font-extrabold">{{ $easterEggsFound }}/10</span>
+                </a>
+            @endif
             <div class="flex items-center gap-2 rounded-2xl border border-line bg-surface px-3.5 py-2.5">
                 <x-icon name="flame" class="h-4 w-4 text-coral" />
                 <span class="text-sm font-extrabold">{{ $streak }}</span>
@@ -108,7 +114,10 @@
                 @endforeach
             </div>
 
-            <p class="relative mt-4 text-[10px] font-semibold text-muted">{{ tone('dashboard.guide.hint') }}</p>
+            <div class="relative mt-4 flex items-center justify-between gap-2">
+                <p class="text-[10px] font-semibold text-muted">{{ tone('dashboard.guide.hint') }}</p>
+                <x-easter-star :egg="2" />
+            </div>
         </div>
     </section>
 
@@ -140,7 +149,7 @@
                             <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">{{ $nextTrainer->subtitle }}</p>
                         </div>
                         <div class="hidden h-24 w-40 shrink-0 overflow-hidden rounded-2xl md:block">
-                            <x-photo :path="\App\Support\SlideImages::module($nextTrainer->module->slug, 1)" credit="none" class="h-full" img-class="h-full w-full object-cover" />
+                            <x-photo :path="$nextTrainer->engine === 'camera' ? \App\Support\SlideImages::contentSlide('emotions-are-not-faces', 1) : \App\Support\SlideImages::module($nextTrainer->module->slug, 1)" credit="none" class="h-full" img-class="h-full w-full object-cover" />
                         </div>
                         <a href="{{ route('trainers.show', $nextTrainer) }}" class="btn-primary shrink-0">
                             {{ tone('dashboard.next.cta') }} <x-icon name="play" class="h-4 w-4" />

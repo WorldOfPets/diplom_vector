@@ -16,6 +16,7 @@ use App\Http\Controllers\Auth\YandexController;
 use App\Http\Controllers\CameraController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiaryController;
+use App\Http\Controllers\EasterEggController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\OnboardingController;
@@ -102,6 +103,10 @@ Route::middleware(['auth', 'onboarded'])->group(function (): void {
     Route::delete('/camera/consent', [CameraController::class, 'revokeConsent'])->middleware('throttle:20,1')->name('camera.consent.revoke');
     Route::post('/camera/progress', [CameraController::class, 'progress'])->middleware('throttle:60,1')->name('camera.progress');
     Route::post('/camera/submit', [CameraController::class, 'submit'])->middleware('throttle:30,1')->name('camera.submit');
+
+    Route::get('/easter-eggs', [EasterEggController::class, 'index'])->name('easter-eggs.index');
+    Route::post('/easter-eggs/{egg}', [EasterEggController::class, 'find'])->whereNumber('egg')->middleware('throttle:30,1')->name('easter-eggs.find');
+    Route::get('/easter-eggs/{egg}/download', [EasterEggController::class, 'download'])->whereNumber('egg')->name('easter-eggs.download');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function (): void {

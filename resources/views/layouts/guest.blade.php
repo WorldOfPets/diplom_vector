@@ -34,7 +34,7 @@
     </header>
 
     <main class="flex flex-1 items-center justify-center px-5 py-8 sm:px-8">
-        <div class="w-full max-w-md">
+        <div class="w-full @yield('width', 'max-w-md')">
             @if(session('status'))
                 <x-alert type="success" class="mb-4">{{ session('status') }}</x-alert>
             @endif

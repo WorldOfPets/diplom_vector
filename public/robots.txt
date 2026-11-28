@@ -19,6 +19,7 @@ Disallow: /progress
 Disallow: /certificate
 Disallow: /profile
 Disallow: /camera
+Disallow: /easter-eggs
 Disallow: /dev-login
 Disallow: /login
 Disallow: /auth

@@ -185,7 +185,7 @@ class ContentProgressTest extends TestCase
         $this->actingAs($user)
             ->get(route('progress.index'))
             ->assertOk()
-            ->assertSee('Сертификат доступен')
+            ->assertSee('Порог 95% достигнут')
             ->assertSee('Отправить и получить сертификат');
 
         $this->actingAs($user)

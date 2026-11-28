@@ -9,6 +9,7 @@ use App\Models\Test;
 use App\Models\Trainer;
 use App\Models\TrainerAttempt;
 use App\Services\ContentProgressService;
+use App\Support\EasterEggs;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -88,6 +89,9 @@ class DashboardController extends Controller
             'featuredShort' => $featuredShort,
             'contentProgress' => $contentProgress,
             'streak' => $this->diaryStreak($user->id),
+            'easterEggsFound' => EasterEggs::isEligible($user)
+                ? EasterEggs::foundCount($user, $contentProgress)
+                : null,
         ]);
     }
 

@@ -694,6 +694,51 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    Alpine.data('easterStar', (options) => ({
+        visible: false,
+        loading: false,
+        data: null,
+        error: null,
+
+        async open() {
+            this.visible = true;
+
+            if (this.data) {
+                return;
+            }
+
+            this.loading = true;
+            this.error = null;
+
+            try {
+                const response = await fetch(options.url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                        'X-CSRF-TOKEN': options.csrf,
+                    },
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message ?? 'Не удалось открыть пасхалку.');
+                }
+
+                this.data = data;
+            } catch (error) {
+                this.error = error.message;
+            } finally {
+                this.loading = false;
+            }
+        },
+
+        close() {
+            this.visible = false;
+        },
+    }));
+
     Alpine.data('theorySlides', (options) => ({
         slides: options.slides ?? [],
         index: 0,
@@ -2846,3 +2891,36 @@ document.addEventListener('alpine:init', () => {
 });
 
 Alpine.start();
+
+const initReveals = () => {
+    const targets = document.querySelectorAll('[data-reveal]');
+
+    if (targets.length === 0) {
+        return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach((element) => element.classList.add('is-revealed'));
+
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    targets.forEach((element) => observer.observe(element));
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReveals);
+} else {
+    initReveals();
+}

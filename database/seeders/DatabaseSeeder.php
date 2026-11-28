@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             TheorySeeder::class,
             TheoryExtendedSeeder::class,
             TheoryTaskSeeder::class,
+            TheorySlidesSeeder::class,
             TestSeeder::class,
             TrainerSeeder::class,
             TrainerWave2Seeder::class,

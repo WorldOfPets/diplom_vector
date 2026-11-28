@@ -7,9 +7,10 @@
 @section('content')
     <div class="overflow-hidden rounded-[1.75rem] border border-line bg-surface">
         <div class="grid lg:grid-cols-[1.02fr_0.98fr]">
-            <div class="relative hidden min-h-[540px] overflow-hidden bg-ink lg:block">
-                <img src="{{ asset('media/slides/deck-11/slide-02.jpg') }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-20" loading="eager">
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/50"></div>
+            <div class="relative hidden min-h-[540px] overflow-hidden bg-[#08090b] lg:block">
+                <div class="pointer-events-none absolute inset-0 opacity-[0.16] [background-image:linear-gradient(to_right,rgba(255,255,255,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.16)_1px,transparent_1px)] [background-size:72px_72px]"></div>
+                <div class="pointer-events-none absolute -right-24 top-20 h-72 w-72 rounded-full border border-white/10"></div>
+                <div class="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full border border-white/10"></div>
                 <div class="relative flex h-full flex-col justify-between p-8 text-white">
                     <div class="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/65">
                         <span class="h-1.5 w-1.5 rounded-full bg-mint"></span>

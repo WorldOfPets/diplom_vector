@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
+use App\Models\Feedback;
 use App\Models\Group;
 use App\Models\Module;
 use App\Models\Trainer;
@@ -106,6 +107,81 @@ class AdminReportsTest extends TestCase
 
         $response->assertOk();
         $this->assertStringContainsString("'=HYPERLINK", $response->streamedContent());
+    }
+
+    public function test_admin_can_view_and_edit_course_feedback(): void
+    {
+        [$admin, $student] = $this->fixtures();
+
+        $feedback = Feedback::query()->create([
+            'user_id' => $student->id,
+            'rating' => 5,
+            'useful' => 'trainers',
+            'liked' => 'Понравились практики',
+            'improve' => 'Больше кейсов',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.feedback.course'))
+            ->assertOk()
+            ->assertSee('Обратная связь курса')
+            ->assertSee('Понравились практики');
+
+        $this->actingAs($admin)
+            ->put(route('admin.feedback.course.update', $feedback), [
+                'rating' => 3,
+                'useful' => 'theory',
+                'liked' => 'Обновлённый ответ',
+                'improve' => 'Добавить примеры',
+            ])
+            ->assertRedirect();
+
+        $feedback->refresh();
+        $this->assertSame(3, $feedback->rating);
+        $this->assertSame('theory', $feedback->useful);
+        $this->assertSame('Обновлённый ответ', $feedback->liked);
+    }
+
+    public function test_admin_can_edit_trainer_feedback(): void
+    {
+        [$admin, $student, $trainer] = $this->fixtures();
+
+        $attempt = TrainerAttempt::query()->create([
+            'user_id' => $student->id,
+            'trainer_id' => $trainer->id,
+            'trainer_version' => 1,
+            'status' => 'completed',
+            'percent' => 80,
+            'score' => 80,
+            'max_score' => 100,
+            'passed' => true,
+            'started_at' => now()->subMinutes(5),
+            'completed_at' => now(),
+        ]);
+
+        $feedback = TrainerFeedback::query()->create([
+            'user_id' => $student->id,
+            'trainer_id' => $trainer->id,
+            'attempt_id' => $attempt->id,
+            'rating' => 2,
+            'comment' => 'Старый комментарий',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.feedback.index'))
+            ->assertOk()
+            ->assertSee('Старый комментарий');
+
+        $this->actingAs($admin)
+            ->put(route('admin.feedback.trainer.update', $feedback), [
+                'rating' => 4,
+                'comment' => 'Новый комментарий',
+            ])
+            ->assertRedirect();
+
+        $feedback->refresh();
+        $this->assertSame(4, $feedback->rating);
+        $this->assertSame('Новый комментарий', $feedback->comment);
     }
 
     /**

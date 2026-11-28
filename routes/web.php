@@ -148,6 +148,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
     Route::get('/feedback', [FeedbackController::class, 'index'])->name('feedback.index');
+    Route::get('/feedback/course', [FeedbackController::class, 'course'])->name('feedback.course');
+    Route::put('/feedback/trainer/{trainerFeedback}', [FeedbackController::class, 'updateTrainer'])->name('feedback.trainer.update');
+    Route::put('/feedback/course/{courseFeedback}', [FeedbackController::class, 'updateCourse'])->name('feedback.course.update');
     Route::get('/audit', [AuditController::class, 'index'])->name('audit.index');
 
     Route::get('/export/users', [ExportController::class, 'users'])->name('export.users');

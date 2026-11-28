@@ -10,6 +10,7 @@
             <p class="mt-1 text-sm text-muted">Оценки после упражнений: средний балл, доля низких оценок и комментарии студентов.</p>
         </div>
         <div class="flex flex-wrap gap-2">
+            <a href="{{ route('admin.feedback.course') }}" class="btn-secondary px-4 py-2.5 text-xs">Обратная связь курса</a>
             <a href="{{ route('admin.export.feedback') }}" class="btn-secondary px-4 py-2.5 text-xs">Оценки CSV</a>
             <a href="{{ route('admin.analytics.index') }}" class="btn-secondary px-4 py-2.5 text-xs">Аналитика заданий</a>
         </div>
@@ -153,6 +154,21 @@
                     @else
                         <p class="mt-2 text-[11px] italic text-muted">Без комментария</p>
                     @endif
+
+                    <details class="mt-2">
+                        <summary class="cursor-pointer text-[10px] font-semibold text-muted underline decoration-line underline-offset-2 transition hover:text-ink">Изменить оценку</summary>
+                        <form method="POST" action="{{ route('admin.feedback.trainer.update', $item) }}" class="mt-3 grid gap-2 sm:grid-cols-[110px_1fr_auto] sm:items-start">
+                            @csrf
+                            @method('PUT')
+                            <select name="rating" class="input py-2.5 text-xs" aria-label="Оценка">
+                                @foreach([5, 4, 3, 2, 1] as $rating)
+                                    <option value="{{ $rating }}" @selected($item->rating === $rating)>{{ $rating }} ★</option>
+                                @endforeach
+                            </select>
+                            <textarea name="comment" rows="2" class="textarea text-xs" placeholder="Комментарий (обязателен для оценки ниже 3)">{{ $item->comment }}</textarea>
+                            <button type="submit" class="btn-secondary px-4 py-2.5 text-xs">Сохранить</button>
+                        </form>
+                    </details>
                 </article>
             @empty
                 <p class="px-5 py-12 text-center text-sm text-muted">По выбранным фильтрам отзывов нет.</p>

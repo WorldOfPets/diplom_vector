@@ -81,7 +81,27 @@ class TrainerFeedbackTest extends TestCase
             ->get(route('trainers.result', $attempt))
             ->assertOk()
             ->assertSee('Оцените упражнение')
-            ->assertSee('Сначала оцените упражнение');
+            ->assertSee('После отправки здесь появится следующий шаг.')
+            ->assertDontSee('Следующий тренажёр');
+    }
+
+    public function test_result_page_replaces_the_form_with_the_next_step_after_feedback(): void
+    {
+        [$user, $attempt] = $this->makeAttempt();
+
+        TrainerFeedback::query()->create([
+            'user_id' => $user->id,
+            'trainer_id' => $attempt->trainer_id,
+            'attempt_id' => $attempt->id,
+            'rating' => 4,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('trainers.result', $attempt))
+            ->assertOk()
+            ->assertSee('Спасибо за отзыв')
+            ->assertSee('Мои результаты')
+            ->assertDontSee('Отправить отзыв');
     }
 
     /**

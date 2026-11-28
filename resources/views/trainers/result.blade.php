@@ -204,73 +204,84 @@
             </section>
 
             <section id="feedback" class="card p-5 sm:p-6" x-data="{ rating: {{ (int) old('rating', $trainerFeedback?->rating ?? 0) }} }">
-                <div class="flex items-start justify-between gap-3">
-                    <div>
-                        <p class="section-eyebrow">Обратная связь</p>
-                        <h2 class="mt-1 text-lg font-extrabold">Оцените упражнение</h2>
-                        <p class="mt-1 text-xs leading-relaxed text-muted">Оценка уходит методисту и помогает улучшать тренажёры. Если поставите меньше трёх звёзд — расскажите, что исправить.</p>
-                    </div>
-                </div>
-
                 @if($trainerFeedback)
-                    <div class="mt-4 rounded-2xl border border-mint/20 bg-mint-soft/50 p-4">
-                        <p class="text-sm font-bold text-mint-ink">
-                            Спасибо за отзыв · {{ $trainerFeedback->rating }} из 5
-                            <span class="ml-1 tracking-[0.12em] text-amber-ink">{{ str_repeat('★', $trainerFeedback->rating) }}<span class="text-mint-ink/30">{{ str_repeat('★', 5 - $trainerFeedback->rating) }}</span></span>
-                        </p>
-                        @if($trainerFeedback->comment)
-                            <p class="mt-1 text-xs leading-relaxed text-mint-ink/80">{{ $trainerFeedback->comment }}</p>
-                        @endif
-                        <p class="mt-2 text-[10px] font-semibold text-mint-ink/50">Можно изменить, отправив форму ниже.</p>
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                        <div class="min-w-0 flex-1">
+                            <p class="section-eyebrow">Спасибо за отзыв</p>
+                            <p class="mt-1 text-sm font-extrabold">
+                                {{ $trainerFeedback->rating }} из 5
+                                <span class="ml-1 tracking-[0.12em] text-amber">{{ str_repeat('★', $trainerFeedback->rating) }}<span class="text-line">{{ str_repeat('★', 5 - $trainerFeedback->rating) }}</span></span>
+                            </p>
+                            @if($trainerFeedback->comment)
+                                <p class="mt-1 max-w-md text-xs leading-relaxed text-muted">{{ $trainerFeedback->comment }}</p>
+                            @endif
+
+                            <details class="mt-2">
+                                <summary class="cursor-pointer text-[10px] font-semibold text-muted underline decoration-line underline-offset-2 transition hover:text-ink">Изменить отзыв</summary>
+                                <form method="POST" action="{{ route('trainer-feedback.store', $attempt) }}" class="mt-3 space-y-3">
+                                    @csrf
+
+                                    <div class="flex flex-wrap items-center gap-0.5" role="radiogroup" aria-label="Оценка упражнения">
+                                        @for($i = 1; $i <= 5; $i++)
+                                            <label class="cursor-pointer p-1">
+                                                <input type="radio" name="rating" value="{{ $i }}" class="peer sr-only" x-model.number="rating" @checked((int) old('rating', $trainerFeedback->rating) === $i) required>
+                                                <span class="text-[26px] leading-none transition" :class="rating >= {{ $i }} ? 'text-amber' : 'text-line hover:text-amber/60'">★</span>
+                                            </label>
+                                        @endfor
+                                    </div>
+
+                                    <div x-cloak class="space-y-2" :class="rating > 0 && rating < 3 ? '' : 'hidden'">
+                                        <label class="label" for="comment">Что не понравилось и что можно сделать лучше?</label>
+                                        <textarea id="comment" name="comment" rows="2" class="textarea" :required="rating > 0 && rating < 3" placeholder="Например: непонятно, что делать на втором шаге">{{ old('comment', $trainerFeedback->comment) }}</textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn-secondary w-full py-2.5 text-xs">Обновить отзыв</button>
+                                </form>
+                            </details>
+                        </div>
+
+                        <div class="flex flex-col gap-2 max-sm:w-full sm:w-52 sm:shrink-0">
+                            @if($next)
+                                <a href="{{ route('trainers.show', $next) }}" class="btn-primary w-full py-2.5 text-xs">Следующий тренажёр</a>
+                            @else
+                                <a href="{{ route('profile.index') }}" class="btn-primary w-full py-2.5 text-xs">Мои результаты</a>
+                            @endif
+                            <a href="{{ route('modules.show', $trainer->module) }}" class="btn-secondary w-full py-2.5 text-xs">В модуль</a>
+                        </div>
                     </div>
+                @else
+                    <p class="section-eyebrow">Обратная связь</p>
+                    <h2 class="mt-1 text-lg font-extrabold">Оцените упражнение</h2>
+                    <p class="mt-1 text-xs leading-relaxed text-muted">Короткая оценка уходит методисту. После отправки здесь появится следующий шаг.</p>
+
+                    <form method="POST" action="{{ route('trainer-feedback.store', $attempt) }}" class="mt-4 space-y-3">
+                        @csrf
+
+                        <div class="flex flex-wrap items-center gap-1" role="radiogroup" aria-label="Оценка упражнения">
+                            @for($i = 1; $i <= 5; $i++)
+                                <label class="cursor-pointer p-1.5">
+                                    <input type="radio" name="rating" value="{{ $i }}" class="peer sr-only" x-model.number="rating" @checked((int) old('rating', 0) === $i) required>
+                                    <span class="text-[32px] leading-none transition" :class="rating >= {{ $i }} ? 'text-amber' : 'text-line hover:text-amber/60'">★</span>
+                                </label>
+                            @endfor
+                            <span class="ml-2 text-xs font-bold text-muted" x-text="rating ? rating + ' из 5' : 'Выберите оценку'"></span>
+                        </div>
+
+                        <div x-cloak class="space-y-2" :class="rating > 0 && rating < 3 ? '' : 'hidden'">
+                            <label class="label" for="comment">Что не понравилось и что можно сделать лучше?</label>
+                            <textarea id="comment" name="comment" rows="3" class="textarea" :required="rating > 0 && rating < 3" placeholder="Например: непонятно, что делать на втором шаге">{{ old('comment') }}</textarea>
+                        </div>
+
+                        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                            <a href="{{ route('modules.show', $trainer->module) }}" class="btn-ghost order-2 px-0 text-xs text-muted hover:bg-transparent sm:order-1">Вернуться в модуль</a>
+                            <button type="submit" class="btn-primary order-1 w-full py-2.5 text-xs sm:order-2 sm:w-auto sm:px-8">Отправить отзыв</button>
+                        </div>
+                    </form>
                 @endif
-
-                <form method="POST" action="{{ route('trainer-feedback.store', $attempt) }}" class="mt-4 space-y-3">
-                    @csrf
-
-                    <div class="flex flex-wrap items-center gap-1" role="radiogroup" aria-label="Оценка упражнения">
-                        @for($i = 1; $i <= 5; $i++)
-                            <label class="cursor-pointer p-1.5">
-                                <input type="radio" name="rating" value="{{ $i }}" class="peer sr-only" x-model.number="rating" @checked((int) old('rating', $trainerFeedback?->rating ?? 0) === $i) required>
-                                <span class="text-[32px] leading-none transition" :class="rating >= {{ $i }} ? 'text-amber' : 'text-line hover:text-amber/60'">★</span>
-                            </label>
-                        @endfor
-                        <span class="ml-2 text-xs font-bold text-muted" x-text="rating ? rating + ' из 5' : 'Выберите оценку'"></span>
-                    </div>
-
-                    <div x-cloak class="space-y-2" :class="rating > 0 && rating < 3 ? '' : 'hidden'">
-                        <label class="label" for="comment">Что не понравилось и что можно сделать лучше?</label>
-                        <textarea id="comment" name="comment" rows="3" class="textarea" :required="rating > 0 && rating < 3" placeholder="Например: непонятно, что делать на втором шаге">{{ old('comment', $trainerFeedback?->comment) }}</textarea>
-                    </div>
-
-                    <button type="submit" class="btn-primary w-full py-2.5 text-xs">Отправить отзыв</button>
-                </form>
             </section>
         </div>
 
         <aside class="space-y-4">
-            <div class="card p-5">
-                <p class="section-eyebrow">Дальше</p>
-                @if($next)
-                    <h2 class="mt-1 text-lg font-extrabold">{{ $next->title }}</h2>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">{{ $next->module->title }} · {{ $next->duration_min }} минут</p>
-                    @if($trainerFeedback)
-                        <a href="{{ route('trainers.show', $next) }}" class="btn-primary mt-4 w-full py-2.5 text-xs">Следующий тренажёр</a>
-                    @else
-                        <a href="#feedback" class="btn-primary mt-4 w-full py-2.5 text-xs">Сначала оцените упражнение</a>
-                    @endif
-                @else
-                    <h2 class="mt-1 text-lg font-extrabold">Это последний тренажёр</h2>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">Посмотрите итоговую динамику в профиле.</p>
-                    @if($trainerFeedback)
-                        <a href="{{ route('profile.index') }}" class="btn-primary mt-4 w-full py-2.5 text-xs">Мои результаты</a>
-                    @else
-                        <a href="#feedback" class="btn-primary mt-4 w-full py-2.5 text-xs">Сначала оцените упражнение</a>
-                    @endif
-                @endif
-                <a href="{{ route('modules.show', $trainer->module) }}" class="btn-ghost mt-2 w-full py-2 text-xs">Вернуться в модуль</a>
-            </div>
-
             <div class="card p-5">
                 <p class="section-eyebrow">Заметка</p>
                 <p class="mt-2 text-xs leading-relaxed text-ink-soft">Результат тренажёра — не оценка вас. Это снимок навыка в конкретный момент. Он может меняться.</p>

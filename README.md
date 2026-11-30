@@ -162,6 +162,15 @@ YANDEX_REDIRECT_URI="${APP_URL}/auth/yandex/callback"
 
 Важно: `redirect_uri` должен **точно** совпадать с Callback URL в приложении Яндекс ID. Для production это `https://vectoredu.space/auth/yandex/callback`. Для локальной проверки либо добавьте `http://localhost:8000/auth/yandex/callback` в настройки приложения, либо используйте `DEV_LOGIN=true` и `/dev-login`.
 
+Если вы поменяли `YANDEX_CLIENT_SECRET` в Яндекс ID, обновите его в `.env` и обязательно пересоберите конфиг, иначе приложение продолжит отправлять старый секрет и Яндекс вернёт `invalid_client` / `Wrong client secret`:
+
+```bash
+php artisan optimize:clear
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
 ## Администратор
 
 После первого входа через Яндекс назначьте роль командой:

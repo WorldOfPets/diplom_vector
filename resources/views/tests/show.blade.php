@@ -27,8 +27,7 @@
 
     <div class="mt-4 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
         <div class="space-y-5">
-            <section class="card relative overflow-hidden p-6 sm:p-7">
-                <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full {{ $isMotivation ? 'bg-amber-soft' : 'bg-brand-soft' }}"></div>
+            <section class="card overflow-hidden p-6 sm:p-7">
                 @if($cover)
                     <div class="-mx-6 -mt-6 mb-5 h-44 overflow-hidden sm:-mx-7 sm:-mt-7">
                         <x-photo :path="$cover" credit="overlay" class="h-full" img-class="h-full w-full object-cover" loading="eager" />
@@ -100,7 +99,7 @@
                 <div class="mt-4 grid gap-2 sm:grid-cols-2">
                     @foreach($branches as $branch)
                         <div class="flex items-center gap-2 rounded-2xl bg-paper/60 px-3.5 py-3 text-sm font-semibold text-ink-soft">
-                            <span class="h-1.5 w-1.5 rounded-full" style="background: {{ $branch['color'] ?? ($isMotivation ? '#D97706' : '#2D5BFF') }};"></span>
+                            <span class="h-1.5 w-1.5 rounded-full" style="background: {{ $branch['color'] ?? ($isMotivation ? '#a8731f' : '#a33f22') }};"></span>
                             {{ $branch['label'] }}
                         </div>
                     @endforeach

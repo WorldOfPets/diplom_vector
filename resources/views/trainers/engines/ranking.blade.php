@@ -32,7 +32,6 @@
         @foreach($items as $item)
             <li data-id="{{ $item['id'] }}" class="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
                 <span data-rank class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-paper-deep text-xs font-extrabold text-ink-soft">{{ $loop->iteration }}</span>
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-paper text-lg">{{ $item['emoji'] ?? '🌳' }}</span>
                 <div class="min-w-0 flex-1">
                     <p class="text-sm font-bold">{{ $item['label'] }}</p>
                     @if(! empty($item['description']))

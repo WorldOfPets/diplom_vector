@@ -8,7 +8,7 @@
     $useBar = $isMotivation || $branchCount < 3;
     $radarMax = \App\Support\Chart::radarMax($branches->pluck('value')->all());
     $chartColors = $isMotivation
-        ? array_slice(['#D97706', '#F59E0B', '#FBBF24', '#B45309'], 0, max($branchCount, 1))
+        ? array_slice(['#a8731f', '#a8731f', '#d9a75d', '#7a5312'], 0, max($branchCount, 1))
         : $branches->pluck('color')->all();
 
     if ($useBar) {
@@ -30,8 +30,8 @@
                 'maintainAspectRatio' => false,
                 'plugins' => ['legend' => ['display' => false]],
                 'scales' => [
-                    'x' => ['beginAtZero' => true, 'max' => 100, 'ticks' => ['color' => '#8B93A3', 'font' => ['size' => 10]], 'grid' => ['color' => 'rgba(139,147,163,0.22)']],
-                    'y' => ['grid' => ['display' => false], 'ticks' => ['color' => '#8B93A3', 'font' => ['size' => 11, 'weight' => '600']]],
+                    'x' => ['beginAtZero' => true, 'max' => 100, 'ticks' => ['color' => '#8a8174', 'font' => ['size' => 10]], 'grid' => ['color' => 'rgba(112, 105, 93, 0.22)']],
+                    'y' => ['grid' => ['display' => false], 'ticks' => ['color' => '#8a8174', 'font' => ['size' => 11, 'weight' => '600']]],
                 ],
             ],
         ];
@@ -43,10 +43,10 @@
                 'datasets' => [[
                     'label' => 'Ваш профиль',
                     'data' => $branches->pluck('value')->all(),
-                    'backgroundColor' => 'rgba(45, 91, 255, 0.16)',
-                    'borderColor' => '#2D5BFF',
+                    'backgroundColor' => 'rgba(163, 63, 34, 0.14)',
+                    'borderColor' => '#a33f22',
                     'borderWidth' => 2,
-                    'pointBackgroundColor' => '#2D5BFF',
+                    'pointBackgroundColor' => '#a33f22',
                     'pointRadius' => 3,
                 ]],
             ],
@@ -59,9 +59,9 @@
                         'beginAtZero' => true,
                         'max' => $radarMax,
                         'ticks' => ['display' => false, 'stepSize' => max(1, (int) round($radarMax / 4))],
-                        'grid' => ['color' => 'rgba(139,147,163,0.22)'],
-                        'angleLines' => ['color' => 'rgba(139,147,163,0.22)'],
-                        'pointLabels' => ['color' => '#8B93A3', 'font' => ['size' => 11, 'weight' => '600']],
+                        'grid' => ['color' => 'rgba(112, 105, 93, 0.22)'],
+                        'angleLines' => ['color' => 'rgba(112, 105, 93, 0.22)'],
+                        'pointLabels' => ['color' => '#8a8174', 'font' => ['size' => 11, 'weight' => '600']],
                     ],
                 ],
             ],
@@ -78,8 +78,7 @@
 
     <div class="mt-4 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
         <div class="space-y-5">
-            <section class="card relative overflow-hidden p-6 sm:p-7">
-                <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full" style="background: {{ $levelInfo['color'] }}18;"></div>
+            <section class="card p-6 sm:p-7">
                 <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center">
                     <div class="flex flex-col items-center">
                         <x-progress-ring :value="$attempt->overall" :size="112" :stroke="9" :color="$levelInfo['color']" />

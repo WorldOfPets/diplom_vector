@@ -19,12 +19,14 @@
      x-init="$dispatch('response-patch', { emotions: response.emotions || [], intensity: response.intensity || 3, need: response.need || null })">
 
     <div class="card overflow-hidden">
-        <div class="relative aspect-[16/10] bg-gradient-to-br from-brand-soft via-paper to-coral-soft">
+        <div class="relative aspect-[16/10] bg-paper-deep">
             @if($image)
                 <x-photo :path="$image" credit="none" class="h-full" img-class="h-full w-full object-cover" />
             @else
-                <div class="flex h-full flex-col items-center justify-center gap-2 text-center">
-                    <span class="text-4xl">{{ $config['emoji'] ?? '🎭' }}</span>
+                <div class="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
+                    <span class="grid h-12 w-12 place-items-center rounded-full border border-line bg-surface text-muted">
+                        <x-icon name="book" class="h-5 w-5" />
+                    </span>
                     <p class="max-w-xs text-xs font-semibold text-ink-soft">{{ $config['image_alt'] ?? 'Представьте сцену из колледжа' }}</p>
                 </div>
             @endif
@@ -57,7 +59,7 @@
                     <span>Насколько сильно?</span>
                     <span class="text-brand" x-text="response.intensity || 3"></span>
                 </div>
-                <input type="range" min="1" max="5" x-model.number="response.intensity" class="mt-2 w-full accent-[#2D5BFF]" aria-label="Интенсивность">
+                <input type="range" min="1" max="5" x-model.number="response.intensity" class="mt-2 w-full accent-[#a33f22]" aria-label="Интенсивность">
                 <div class="mt-1 flex justify-between text-[10px] font-semibold text-muted"><span>слабо</span><span>очень сильно</span></div>
             </div>
 

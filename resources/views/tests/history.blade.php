@@ -13,8 +13,8 @@
     $datasets = [[
         'label' => 'Общий балл',
         'data' => array_map(fn (array $point): float => $point['overall'], $pointsAsc),
-        'borderColor' => $isMotivation ? '#92400E' : '#2D5BFF',
-        'backgroundColor' => $isMotivation ? 'rgba(146, 64, 14, 0.12)' : 'rgba(45, 91, 255, 0.12)',
+        'borderColor' => $isMotivation ? '#7a5312' : '#a33f22',
+        'backgroundColor' => $isMotivation ? 'rgba(122, 83, 18, 0.12)' : 'rgba(163, 63, 34, 0.12)',
         'borderWidth' => 3,
         'tension' => 0.35,
         'pointRadius' => 3,
@@ -25,7 +25,7 @@
         $datasets[] = [
             'label' => $labels[$key] ?? $key,
             'data' => array_map(fn (mixed $value): ?float => $value === null ? null : (float) $value, $series[$key] ?? []),
-            'borderColor' => $colors[$key] ?? '#2D5BFF',
+            'borderColor' => $colors[$key] ?? '#a33f22',
             'backgroundColor' => 'transparent',
             'borderWidth' => 1.5,
             'borderDash' => [4, 3],
@@ -49,19 +49,19 @@
             'plugins' => [
                 'legend' => [
                     'display' => true,
-                    'labels' => ['boxWidth' => 10, 'usePointStyle' => true, 'color' => '#667085', 'font' => ['size' => 10]],
+                    'labels' => ['boxWidth' => 10, 'usePointStyle' => true, 'color' => '#70695d', 'font' => ['size' => 10]],
                 ],
             ],
             'scales' => [
                 'y' => [
                     'beginAtZero' => true,
                     'max' => 100,
-                    'ticks' => ['color' => '#8B93A3', 'font' => ['size' => 10]],
-                    'grid' => ['color' => 'rgba(139,147,163,0.22)'],
+                    'ticks' => ['color' => '#8a8174', 'font' => ['size' => 10]],
+                    'grid' => ['color' => 'rgba(112, 105, 93, 0.22)'],
                 ],
                 'x' => [
                     'grid' => ['display' => false],
-                    'ticks' => ['color' => '#8B93A3', 'font' => ['size' => 10]],
+                    'ticks' => ['color' => '#8a8174', 'font' => ['size' => 10]],
                 ],
             ],
         ],

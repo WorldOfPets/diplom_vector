@@ -127,7 +127,7 @@
                                 <span>Насколько сильно, по вашему впечатлению?</span>
                                 <span class="text-brand" x-text="answers[current.id].intensity || 3"></span>
                             </div>
-                            <input type="range" min="1" max="5" x-model.number="answers[current.id].intensity" class="mt-2 w-full accent-[#2D5BFF]" aria-label="Интенсивность">
+                            <input type="range" min="1" max="5" x-model.number="answers[current.id].intensity" class="mt-2 w-full accent-[#a33f22]" aria-label="Интенсивность">
                             <div class="mt-1 flex justify-between text-[10px] font-semibold text-muted"><span>слабо</span><span>очень сильно</span></div>
                             <p class="mt-2 text-[10px] leading-relaxed text-muted">Это наблюдение для рефлексии. На балл влияет только выбор эмоций.</p>
                         </div>
@@ -192,7 +192,7 @@
                             <span class="text-brand" x-text="answers[current.id].value"></span>
                             <span x-text="current.config.max_label || 'Максимум'"></span>
                         </div>
-                        <input type="range" :min="current.config.min || 1" :max="current.config.max || 5" x-model.number="answers[current.id].value" class="mt-2 w-full accent-[#2D5BFF]" aria-label="Шкала">
+                        <input type="range" :min="current.config.min || 1" :max="current.config.max || 5" x-model.number="answers[current.id].value" class="mt-2 w-full accent-[#a33f22]" aria-label="Шкала">
                     </div>
                 </template>
 

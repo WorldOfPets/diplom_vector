@@ -4,11 +4,11 @@
 
 @php
     $palette = [
-        'blue' => ['soft' => 'bg-brand-soft', 'text' => 'text-brand-deep', 'ring' => '#2D5BFF'],
-        'lilac' => ['soft' => 'bg-lilac-soft', 'text' => 'text-lilac', 'ring' => '#7C5CFF'],
-        'coral' => ['soft' => 'bg-coral-soft', 'text' => 'text-coral', 'ring' => '#FF6B4A'],
-        'mint' => ['soft' => 'bg-mint-soft', 'text' => 'text-mint-ink', 'ring' => '#2BB673'],
-        'amber' => ['soft' => 'bg-amber-soft', 'text' => 'text-amber-ink', 'ring' => '#D97706'],
+        'blue' => ['soft' => 'bg-brand-soft', 'text' => 'text-brand-deep', 'ring' => '#a33f22'],
+        'lilac' => ['soft' => 'bg-lilac-soft', 'text' => 'text-lilac', 'ring' => '#6a5a8a'],
+        'coral' => ['soft' => 'bg-coral-soft', 'text' => 'text-coral', 'ring' => '#c05a3a'],
+        'mint' => ['soft' => 'bg-mint-soft', 'text' => 'text-mint-ink', 'ring' => '#55745c'],
+        'amber' => ['soft' => 'bg-amber-soft', 'text' => 'text-amber-ink', 'ring' => '#a8731f'],
     ];
     $c = $palette[$module->color] ?? $palette['blue'];
 @endphp
@@ -21,8 +21,7 @@
     </nav>
 
     <div class="mt-4 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-        <div class="card relative overflow-hidden p-6 sm:p-7">
-            <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full {{ $c['soft'] }}"></div>
+        <div class="card overflow-hidden p-6 sm:p-7">
             @php $moduleSlide = \App\Support\SlideImages::module($module->slug, 1); @endphp
             <div class="-mx-6 -mt-6 mb-5 h-48 overflow-hidden sm:-mx-7 sm:-mt-7">
                 <x-photo :path="$moduleSlide" credit="overlay" class="h-full" img-class="h-full w-full object-cover" loading="eager" />

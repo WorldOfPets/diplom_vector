@@ -4,11 +4,11 @@
 
 @php
     $palette = [
-        'blue' => ['soft' => 'bg-brand-soft', 'text' => 'text-brand-deep', 'ring' => '#2D5BFF'],
-        'lilac' => ['soft' => 'bg-lilac-soft', 'text' => 'text-lilac', 'ring' => '#7C5CFF'],
-        'coral' => ['soft' => 'bg-coral-soft', 'text' => 'text-coral', 'ring' => '#FF6B4A'],
-        'mint' => ['soft' => 'bg-mint-soft', 'text' => 'text-mint-ink', 'ring' => '#2BB673'],
-        'amber' => ['soft' => 'bg-amber-soft', 'text' => 'text-amber-ink', 'ring' => '#D97706'],
+        'blue' => ['soft' => 'bg-brand-soft', 'text' => 'text-brand-deep', 'ring' => '#a33f22'],
+        'lilac' => ['soft' => 'bg-lilac-soft', 'text' => 'text-lilac', 'ring' => '#6a5a8a'],
+        'coral' => ['soft' => 'bg-coral-soft', 'text' => 'text-coral', 'ring' => '#c05a3a'],
+        'mint' => ['soft' => 'bg-mint-soft', 'text' => 'text-mint-ink', 'ring' => '#55745c'],
+        'amber' => ['soft' => 'bg-amber-soft', 'text' => 'text-amber-ink', 'ring' => '#a8731f'],
     ];
 @endphp
 
@@ -30,8 +30,7 @@
                 $c = $palette[$module->color] ?? $palette['blue'];
                 $progress = $module->progress ?? 0;
             @endphp
-            <a href="{{ route('modules.show', $module) }}" class="card group relative overflow-hidden p-6 transition hover:-translate-y-0.5 hover:shadow-soft">
-                <div class="absolute -right-8 -top-8 h-32 w-32 rounded-full {{ $c['soft'] }} opacity-70"></div>
+            <a href="{{ route('modules.show', $module) }}" class="card group overflow-hidden p-6 transition hover:-translate-y-0.5 hover:shadow-soft">
                 @php $slideCover = \App\Support\SlideImages::module($module->slug); @endphp
                 <div class="-mx-6 -mt-6 mb-5 h-36 overflow-hidden">
                     <x-photo :path="$slideCover" credit="overlay" class="h-full" img-class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
@@ -67,7 +66,6 @@
                 <x-photo path="{{ \App\Support\SlideImages::contentSlide('emotion-perception', 1) }}" credit="none" class="h-full" img-class="h-full w-full object-cover opacity-35" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-inverse via-inverse/85 to-inverse/30"></div>
-            <div class="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5"></div>
             <div class="relative">
                 <div class="flex items-start justify-between">
                     <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-white"><x-icon name="camera" class="h-5 w-5" /></span>

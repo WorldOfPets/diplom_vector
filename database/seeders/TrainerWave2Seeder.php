@@ -27,9 +27,9 @@ class TrainerWave2Seeder extends Seeder
                 'config' => [
                     'prompt' => 'Разложите качества: что уже моё, что хочу развить, что не моё.',
                     'buckets' => [
-                        ['id' => 'mine', 'label' => 'Моё', 'color' => '#2BB673'],
-                        ['id' => 'develop', 'label' => 'Хочу развить', 'color' => '#D97706'],
-                        ['id' => 'not_mine', 'label' => 'Не моё', 'color' => '#667085'],
+                        ['id' => 'mine', 'label' => 'Моё', 'color' => '#55745c'],
+                        ['id' => 'develop', 'label' => 'Хочу развить', 'color' => '#a8731f'],
+                        ['id' => 'not_mine', 'label' => 'Не моё', 'color' => '#70695d'],
                     ],
                     'items' => [
                         ['id' => 'responsibility', 'label' => 'Ответственность', 'emoji' => '🛠️'],
@@ -110,7 +110,7 @@ class TrainerWave2Seeder extends Seeder
                 'config' => [
                     'title' => 'Ваш профессиональный герб',
                     'prompt' => 'Заполните секторы. Можно коротко, символами и словами.',
-                    'color' => '#2D5BFF',
+                    'color' => '#a33f22',
                     'sectors' => [
                         ['key' => 'achievement', 'label' => 'Достижение', 'hint' => 'Что уже получилось', 'emoji' => '🏆', 'placeholder' => 'Например: защитил проект'],
                         ['key' => 'significant', 'label' => 'Значимое событие', 'hint' => 'Что изменило взгляд', 'emoji' => '✨', 'placeholder' => 'Например: первая практика'],
@@ -317,8 +317,8 @@ class TrainerWave2Seeder extends Seeder
                 'config' => [
                     'prompt' => 'Что лежит на поверхности, а что — под водой?',
                     'buckets' => [
-                        ['id' => 'surface', 'label' => 'На поверхности', 'color' => '#2D5BFF'],
-                        ['id' => 'deep', 'label' => 'Под водой', 'color' => '#7C5CFF'],
+                        ['id' => 'surface', 'label' => 'На поверхности', 'color' => '#a33f22'],
+                        ['id' => 'deep', 'label' => 'Под водой', 'color' => '#6a5a8a'],
                     ],
                     'items' => [
                         ['id' => 'money', 'label' => 'Заработать', 'emoji' => '🪙'],
@@ -406,14 +406,14 @@ class TrainerWave2Seeder extends Seeder
                     'min' => 0,
                     'max' => 10,
                     'areas' => [
-                        ['key' => 'study', 'label' => 'Учёба', 'color' => '#2D5BFF'],
-                        ['key' => 'practice', 'label' => 'Практика', 'color' => '#2BB673'],
-                        ['key' => 'profession', 'label' => 'Профессия', 'color' => '#7C5CFF'],
-                        ['key' => 'income', 'label' => 'Доход', 'color' => '#D97706'],
-                        ['key' => 'relationships', 'label' => 'Отношения', 'color' => '#FF6B4A'],
-                        ['key' => 'health', 'label' => 'Здоровье', 'color' => '#0EA5A4'],
-                        ['key' => 'hobby', 'label' => 'Хобби', 'color' => '#DB2777'],
-                        ['key' => 'development', 'label' => 'Развитие', 'color' => '#65A30D'],
+                        ['key' => 'study', 'label' => 'Учёба', 'color' => '#a33f22'],
+                        ['key' => 'practice', 'label' => 'Практика', 'color' => '#55745c'],
+                        ['key' => 'profession', 'label' => 'Профессия', 'color' => '#6a5a8a'],
+                        ['key' => 'income', 'label' => 'Доход', 'color' => '#a8731f'],
+                        ['key' => 'relationships', 'label' => 'Отношения', 'color' => '#c05a3a'],
+                        ['key' => 'health', 'label' => 'Здоровье', 'color' => '#3f6249'],
+                        ['key' => 'hobby', 'label' => 'Хобби', 'color' => '#8f3b24'],
+                        ['key' => 'development', 'label' => 'Развитие', 'color' => '#7a5312'],
                     ],
                 ],
             ],
@@ -479,9 +479,9 @@ class TrainerWave2Seeder extends Seeder
                 'config' => [
                     'prompt' => 'Что с этим препятствием можно сделать?',
                     'buckets' => [
-                        ['id' => 'bypass', 'label' => 'Обойти', 'color' => '#2D5BFF'],
-                        ['id' => 'accept', 'label' => 'Принять', 'color' => '#D97706'],
-                        ['id' => 'remove', 'label' => 'Убрать', 'color' => '#E11D48'],
+                        ['id' => 'bypass', 'label' => 'Обойти', 'color' => '#a33f22'],
+                        ['id' => 'accept', 'label' => 'Принять', 'color' => '#a8731f'],
+                        ['id' => 'remove', 'label' => 'Убрать', 'color' => '#a83a3a'],
                     ],
                     'items' => [
                         ['id' => 'fear', 'label' => 'Страх провала', 'emoji' => '🌫️'],

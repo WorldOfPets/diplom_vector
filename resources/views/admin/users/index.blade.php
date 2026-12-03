@@ -109,7 +109,7 @@
                     <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Удалить пользователя и все связанные данные, включая дневник? Это действие необратимо.')">
                         @csrf
                         @method('DELETE')
-                        <button class="btn-ghost px-3 py-1.5 text-[10px] text-[#b4123a]">Удалить</button>
+                        <button class="btn-ghost px-3 py-1.5 text-[10px] text-[#a83a3a]">Удалить</button>
                     </form>
                 </div>
             </div>

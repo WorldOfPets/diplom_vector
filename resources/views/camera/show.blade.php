@@ -4,24 +4,24 @@
 
 @php
     $targets = $trainer->config['targets'] ?? [
-        ['id' => 'happy', 'label' => 'Радость', 'emoji' => '😊', 'threshold' => 80],
-        ['id' => 'sad', 'label' => 'Грусть', 'emoji' => '😔', 'threshold' => 80],
-        ['id' => 'angry', 'label' => 'Злость', 'emoji' => '😠', 'threshold' => 80],
-        ['id' => 'surprised', 'label' => 'Удивление', 'emoji' => '😮', 'threshold' => 80],
-        ['id' => 'fearful', 'label' => 'Страх', 'emoji' => '😨', 'threshold' => 80],
-        ['id' => 'disgusted', 'label' => 'Отвращение', 'emoji' => '🤢', 'threshold' => 80],
-        ['id' => 'neutral', 'label' => 'Нейтрально', 'emoji' => '😐', 'threshold' => 80],
+        ['id' => 'happy', 'label' => 'Радость', 'threshold' => 80],
+        ['id' => 'sad', 'label' => 'Грусть', 'threshold' => 80],
+        ['id' => 'angry', 'label' => 'Злость', 'threshold' => 80],
+        ['id' => 'surprised', 'label' => 'Удивление', 'threshold' => 80],
+        ['id' => 'fearful', 'label' => 'Страх', 'threshold' => 80],
+        ['id' => 'disgusted', 'label' => 'Отвращение', 'threshold' => 80],
+        ['id' => 'neutral', 'label' => 'Нейтрально', 'threshold' => 80],
     ];
     $labels = collect($targets)->mapWithKeys(fn ($target) => [$target['id'] => $target['label']])->all();
     $thresholds = collect($targets)->mapWithKeys(fn ($target) => [$target['id'] => ((int) ($target['threshold'] ?? 80)) / 100])->all();
     $expressions = [
-        'neutral' => ['Нейтрально', '😐'],
-        'happy' => ['Радость', '😊'],
-        'sad' => ['Грусть', '😔'],
-        'angry' => ['Злость', '😠'],
-        'fearful' => ['Страх', '😨'],
-        'disgusted' => ['Отвращение', '🤢'],
-        'surprised' => ['Удивление', '😮'],
+        'neutral' => 'Нейтрально',
+        'happy' => 'Радость',
+        'sad' => 'Грусть',
+        'angry' => 'Злость',
+        'fearful' => 'Страх',
+        'disgusted' => 'Отвращение',
+        'surprised' => 'Удивление',
     ];
 @endphp
 
@@ -51,9 +51,8 @@
 
     <div class="mt-4 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
         <div class="space-y-4">
-            <section class="card relative overflow-hidden p-6 sm:p-7">
-                <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-lilac-soft"></div>
-                <div class="relative">
+            <section class="card p-6 sm:p-7">
+                <div>
                     <span class="chip border-lilac/20 bg-lilac-soft text-lilac-ink">практикум · камера</span>
                     <h1 class="mt-3 text-3xl font-extrabold tracking-tight">Мимика</h1>
                     <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
@@ -123,7 +122,7 @@
                         <div id="camera-bars" class="pointer-events-none absolute right-2 top-2 z-10 w-36 rounded-xl bg-black/45 p-2 text-white backdrop-blur-sm sm:right-3 sm:top-3 sm:w-44 sm:p-2.5">
                             <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-white/55">Уверенность</p>
                             <div class="mt-1 space-y-0.5 sm:space-y-1">
-                                @foreach($expressions as $key => [$label, $emoji])
+                                @foreach($expressions as $key => $label)
                                     <div data-bar="{{ $key }}" class="flex items-center gap-1.5">
                                         <span class="w-16 shrink-0 truncate text-[8px] font-semibold leading-none">{{ $label }}</span>
                                         <div class="h-1 flex-1 overflow-hidden rounded-full bg-white/20">
@@ -157,7 +156,7 @@
                             @foreach($targets as $target)
                                 <button type="button" data-camera-target="{{ $target['id'] }}" data-completed="{{ in_array($target['id'], $completedTargets ?? [], true) ? 'true' : 'false' }}"
                                         class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-2 text-[11px] font-bold text-ink-soft transition data-[active=true]:border-brand/30 data-[active=true]:bg-brand-soft data-[active=true]:text-brand-deep data-[completed=true]:border-mint/30 data-[completed=true]:bg-mint-soft data-[completed=true]:text-mint-ink">
-                                    {{ $target['emoji'] ?? '' }} {{ $target['label'] }}
+                                    {{ $target['label'] }}
                                 </button>
                             @endforeach
                         </div>

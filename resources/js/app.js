@@ -25,7 +25,7 @@ window.applyVektorTheme = (theme) => {
     const meta = document.querySelector('meta[name="theme-color"]');
 
     if (meta) {
-        meta.setAttribute('content', theme === 'dark' ? '#0b0e14' : '#f7f5f0');
+        meta.setAttribute('content', theme === 'dark' ? '#14110d' : '#f3eee4');
     }
 };
 
@@ -1403,7 +1403,7 @@ document.addEventListener('alpine:init', () => {
 
     Alpine.data('drawingBoard', (options) => ({
         palette: options.palette ?? [],
-        color: options.palette?.[0] ?? '#2D5BFF',
+        color: options.palette?.[0] ?? '#a33f22',
         brush: 6,
         brushes: [3, 6, 12],
         strokes: Array.isArray(options.initial) ? options.initial : [],
@@ -1738,10 +1738,10 @@ document.addEventListener('alpine:init', () => {
 
         get tensionColor() {
             if (this.tension >= 67) {
-                return '#E11D48';
+                return '#a83a3a';
             }
 
-            return this.tension >= 34 ? '#F59E0B' : '#2BB673';
+            return this.tension >= 34 ? '#a8731f' : '#55745c';
         },
 
         get tensionLabel() {
@@ -2303,7 +2303,7 @@ document.addEventListener('alpine:init', () => {
         categories: ((initialConfig?.categories) ?? []).map((category) => ({
             key: category.key ?? '',
             label: category.label ?? '',
-            color: category.color ?? '#2D5BFF',
+            color: category.color ?? '#a33f22',
         })),
         mode: initialConfig?.mode ?? 'best_worst',
         imageAlt: initialConfig?.image_alt ?? '',
@@ -2356,7 +2356,7 @@ document.addEventListener('alpine:init', () => {
             this.right.splice(index, 1);
         },
         addCategory() {
-            this.categories.push({ key: 'c' + (this.categories.length + 1), label: '', color: '#2D5BFF' });
+            this.categories.push({ key: 'c' + (this.categories.length + 1), label: '', color: '#a33f22' });
         },
         removeCategory(index) {
             this.categories.splice(index, 1);

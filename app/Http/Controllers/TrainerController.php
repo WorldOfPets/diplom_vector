@@ -232,7 +232,7 @@ class TrainerController extends Controller
                     continue;
                 }
                 $labels[$entryKey] = $entry['label'];
-                $colors[$entryKey] = $entry['color'] ?? '#2D5BFF';
+                $colors[$entryKey] = $entry['color'] ?? '#a33f22';
             }
 
             $ordered = [];
@@ -240,7 +240,7 @@ class TrainerController extends Controller
                 $ordered[] = [
                     'label' => $labels[$key] ?? $key,
                     'value' => $value,
-                    'color' => $colors[$key] ?? '#2D5BFF',
+                    'color' => $colors[$key] ?? '#a33f22',
                 ];
             }
 

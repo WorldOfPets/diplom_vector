@@ -65,7 +65,6 @@
         @foreach($items as $item)
             <div class="rounded-2xl border border-line bg-surface p-4">
                 <div class="flex items-start gap-3">
-                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-paper text-lg">{{ $item['emoji'] ?? '✦' }}</span>
                     <div class="min-w-0 flex-1">
                         <div class="flex items-start justify-between gap-3">
                             <div>

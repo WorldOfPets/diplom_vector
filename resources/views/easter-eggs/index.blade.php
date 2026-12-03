@@ -29,11 +29,11 @@
                 <div class="relative aspect-[16/10] overflow-hidden">
                     @if($egg['found'])
                         <img src="{{ asset($egg['image']) }}" alt="{{ $egg['title'] }}" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]" loading="lazy">
-                        <span class="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white backdrop-blur">
+                        <span class="absolute left-3 top-3 rounded-full bg-inverse/85 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-white backdrop-blur">
                             №{{ str_pad((string) $egg['number'], 2, '0', STR_PAD_LEFT) }} · {{ $egg['kind'] === 'hidden' ? 'найдена' : 'за курс' }}
                         </span>
                     @else
-                        <div class="grid h-full place-items-center bg-[radial-gradient(circle_at_center,rgba(217,119,6,0.12),transparent_65%)]">
+                        <div class="grid h-full place-items-center bg-[radial-gradient(circle_at_center,rgba(168,115,31,0.12),transparent_65%)]">
                             <div class="text-center">
                                 <span class="mx-auto grid h-14 w-14 place-items-center rounded-full border border-amber/25 text-2xl text-amber/60">★</span>
                                 <p class="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">Закрыто</p>

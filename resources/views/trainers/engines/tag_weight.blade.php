@@ -41,7 +41,7 @@
         <span class="chip">Выбрано: <span class="font-extrabold" x-text="Object.keys(response.tags || {}).length"></span> из {{ $max }}</span>
         @foreach($categories as $category)
             <span class="inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-1 text-[10px] font-bold text-muted">
-                <span class="h-1.5 w-1.5 rounded-full" style="background: {{ $category['color'] ?? '#2D5BFF' }};"></span>
+                <span class="h-1.5 w-1.5 rounded-full" style="background: {{ $category['color'] ?? '#a33f22' }};"></span>
                 {{ $category['label'] }}
             </span>
         @endforeach

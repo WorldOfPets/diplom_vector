@@ -72,8 +72,8 @@
                     <button type="button" @click="$dispatch('response-patch', { card: '{{ $card['id'] }}', card_title: '{{ $card['title'] }}' })"
                             class="group relative overflow-hidden rounded-2xl border p-3 text-left transition"
                             :class="response.card === '{{ $card['id'] }}' ? 'border-brand bg-brand-soft/50' : 'border-line bg-surface hover:border-brand/30'">
-                        <div class="mb-2 grid h-16 place-items-center rounded-xl bg-paper text-2xl">{{ $card['emoji'] ?? '✦' }}</div>
-                        <p class="text-xs font-extrabold">{{ $card['title'] }}</p>
+                        <span class="font-mono text-[10px] tabular-nums text-muted">0{{ $loop->iteration }}</span>
+                        <p class="mt-2 text-xs font-extrabold">{{ $card['title'] }}</p>
                         @if(! empty($card['description']))
                             <p class="mt-1 text-[10px] leading-relaxed text-muted">{{ $card['description'] }}</p>
                         @endif
@@ -94,7 +94,7 @@
                             <span>{{ $slider['label'] }}</span>
                             <span class="text-brand" x-text="response.before?.['{{ $slider['key'] }}'] ?? {{ $slider['min'] ?? 0 }}"></span>
                         </div>
-                        <input type="range" min="{{ $slider['min'] ?? 0 }}" max="{{ $slider['max'] ?? 10 }}" x-model.number="response.before['{{ $slider['key'] }}']" class="mt-2 w-full accent-[#FF6B4A]" aria-label="{{ $slider['label'] }}">
+                        <input type="range" min="{{ $slider['min'] ?? 0 }}" max="{{ $slider['max'] ?? 10 }}" x-model.number="response.before['{{ $slider['key'] }}']" class="mt-2 w-full accent-[#c05a3a]" aria-label="{{ $slider['label'] }}">
                     </div>
                 @endforeach
             </div>
@@ -128,7 +128,7 @@
                             <span>{{ $slider['label'] }}</span>
                             <span class="text-mint-ink" x-text="response.after?.['{{ $slider['key'] }}'] ?? {{ $slider['min'] ?? 0 }}"></span>
                         </div>
-                        <input type="range" min="{{ $slider['min'] ?? 0 }}" max="{{ $slider['max'] ?? 10 }}" x-model.number="response.after['{{ $slider['key'] }}']" class="mt-2 w-full accent-[#2BB673]" aria-label="{{ $slider['label'] }}">
+                        <input type="range" min="{{ $slider['min'] ?? 0 }}" max="{{ $slider['max'] ?? 10 }}" x-model.number="response.after['{{ $slider['key'] }}']" class="mt-2 w-full accent-[#55745c]" aria-label="{{ $slider['label'] }}">
                     </div>
                 @endforeach
             </div>

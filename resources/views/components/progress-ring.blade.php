@@ -1,4 +1,4 @@
-@props(['value' => 0, 'size' => 64, 'stroke' => 6, 'color' => '#2D5BFF', 'label' => null])
+@props(['value' => 0, 'size' => 64, 'stroke' => 6, 'color' => '#a33f22', 'label' => null])
 
 @php
     $value = max(0, min(100, (float) $value));

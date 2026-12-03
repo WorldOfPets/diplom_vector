@@ -23,11 +23,11 @@
                     'label' => 'Ваш профиль',
                     'data' => $values,
                     'backgroundColor' => $chart['type'] === 'radar'
-                        ? 'rgba(45, 91, 255, 0.16)'
+                        ? 'rgba(163, 63, 34, 0.14)'
                         : array_map(fn ($color) => $color.'CC', $colors),
-                    'borderColor' => $chart['type'] === 'radar' ? '#2D5BFF' : $colors,
+                    'borderColor' => $chart['type'] === 'radar' ? '#a33f22' : $colors,
                     'borderWidth' => 2,
-                    'pointBackgroundColor' => '#2D5BFF',
+                    'pointBackgroundColor' => '#a33f22',
                     'pointRadius' => 3,
                 ]],
             ],
@@ -42,13 +42,13 @@
                         'beginAtZero' => true,
                         'max' => $radarMax,
                         'ticks' => ['display' => false, 'stepSize' => max(1, (int) round($radarMax / 4))],
-                        'grid' => ['color' => 'rgba(139,147,163,0.22)'],
-                        'angleLines' => ['color' => 'rgba(139,147,163,0.22)'],
-                        'pointLabels' => ['color' => '#8B93A3', 'font' => ['size' => 11, 'weight' => '600']],
+                        'grid' => ['color' => 'rgba(112, 105, 93, 0.22)'],
+                        'angleLines' => ['color' => 'rgba(112, 105, 93, 0.22)'],
+                        'pointLabels' => ['color' => '#8a8174', 'font' => ['size' => 11, 'weight' => '600']],
                     ],
                 ] : [
-                    'x' => ['grid' => ['display' => false], 'ticks' => ['color' => '#8B93A3', 'font' => ['size' => 10]]],
-                    'y' => ['beginAtZero' => true, 'max' => $chartMax, 'ticks' => ['display' => false], 'grid' => ['color' => 'rgba(139,147,163,0.22)']],
+                    'x' => ['grid' => ['display' => false], 'ticks' => ['color' => '#8a8174', 'font' => ['size' => 10]]],
+                    'y' => ['beginAtZero' => true, 'max' => $chartMax, 'ticks' => ['display' => false], 'grid' => ['color' => 'rgba(112, 105, 93, 0.22)']],
                 ],
             ],
         ];
@@ -64,10 +64,9 @@
 
     <div class="mt-4 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         <div class="space-y-5">
-            <section class="card relative overflow-hidden p-6 sm:p-7">
-                <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full {{ $passed ? 'bg-mint-soft' : 'bg-amber-soft' }}"></div>
+            <section class="card p-6 sm:p-7">
                 <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center">
-                    <x-progress-ring :value="$percent" :size="104" :stroke="9" :color="$passed ? '#2BB673' : '#D97706'" />
+                    <x-progress-ring :value="$percent" :size="104" :stroke="9" :color="$passed ? '#55745c' : '#a8731f'" />
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="chip">{{ $trainer->module->title }}</span>

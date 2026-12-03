@@ -283,7 +283,7 @@ class TestController extends Controller
                 'key' => $key,
                 'label' => $subscaleLabels[$key] ?? $key,
                 'value' => (float) $value,
-                'color' => '#D97706',
+                'color' => '#a8731f',
                 'text' => $this->motivationText($key, (float) $value),
             ])->values();
         } else {
@@ -365,7 +365,7 @@ class TestController extends Controller
 
         $labels = [];
         $colors = [];
-        $motivationPalette = ['#D97706', '#F59E0B', '#FBBF24', '#B45309'];
+        $motivationPalette = ['#a8731f', '#d9a75d', '#c05a3a', '#7a5312'];
         $motivationIndex = 0;
 
         foreach ($branchKeys as $key) {
@@ -379,7 +379,7 @@ class TestController extends Controller
 
             $branch = EiBranch::tryFrom((string) $key);
             $labels[$key] = $branch?->label() ?? (string) $key;
-            $colors[$key] = $branch?->color() ?? '#2D5BFF';
+            $colors[$key] = $branch?->color() ?? '#a33f22';
         }
 
         $series = array_fill_keys($branchKeys, []);

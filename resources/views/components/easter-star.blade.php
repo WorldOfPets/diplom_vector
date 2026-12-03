@@ -30,7 +30,7 @@
                 x-show="visible"
                 x-cloak
                 x-transition.opacity.duration.200ms
-                class="fixed inset-0 z-[130] flex items-center justify-center bg-ink/80 p-4 backdrop-blur-md"
+                class="fixed inset-0 z-[130] flex items-center justify-center bg-inverse/80 p-4 backdrop-blur-md"
                 @keydown.escape.window="close()"
                 role="dialog"
                 aria-modal="true"

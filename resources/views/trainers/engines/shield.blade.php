@@ -3,7 +3,7 @@
     $symbols = $config['symbols'] ?? [];
     $sectorDefaults = collect($sectors)->mapWithKeys(fn ($sector): array => [$sector['key'] => ''])->all();
     $symbolDefaults = collect($sectors)->mapWithKeys(fn ($sector): array => [$sector['key'] => $sector['emoji'] ?? '✦'])->all();
-    $color = $config['color'] ?? '#2D5BFF';
+    $color = $config['color'] ?? '#a33f22';
 @endphp
 
 <div class="card p-5 sm:p-6"

@@ -53,7 +53,7 @@ class ReflectionEngine extends BaseEngine
             'actions_label' => ['type' => 'text', 'label' => 'Заголовок действий'],
             'actions_hint' => ['type' => 'text', 'label' => 'Подсказка к действиям'],
             'require_actions' => ['type' => 'boolean', 'label' => 'Требовать выбор действия'],
-            'drawing' => ['type' => 'json', 'label' => 'Рисование (JSON)', 'hint' => 'Например: {"background":"body","palette":["#FF6B4A","#2D5BFF"],"min_strokes":2}'],
+            'drawing' => ['type' => 'json', 'label' => 'Рисование (JSON)', 'hint' => 'Например: {"background":"body","palette":["#c05a3a","#a33f22"],"min_strokes":2}'],
             'puppet' => ['type' => 'json', 'label' => 'Кукла (JSON)', 'hint' => 'Например: {"title":"Соберите позу","target":"confident","targets":{"confident":"уверенный ответ"}}'],
         ];
     }

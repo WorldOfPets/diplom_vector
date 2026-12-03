@@ -51,7 +51,7 @@
             <span>Напряжение до</span>
             <span class="text-coral" x-text="before"></span>
         </div>
-        <input type="range" min="0" max="10" x-model.number="before" @input="updateAfter()" class="mt-2 w-full accent-[#FF6B4A]" aria-label="Напряжение до">
+        <input type="range" min="0" max="10" x-model.number="before" @input="updateAfter()" class="mt-2 w-full accent-[#c05a3a]" aria-label="Напряжение до">
     </div>
 
     <div class="mt-3 rounded-2xl bg-mint-soft/60 p-4" x-show="finished" x-cloak>
@@ -59,7 +59,7 @@
             <span>Напряжение после</span>
             <span class="text-mint-ink" x-text="after"></span>
         </div>
-        <input type="range" min="0" max="10" x-model.number="after" @input="updateAfter()" class="mt-2 w-full accent-[#2BB673]" aria-label="Напряжение после">
+        <input type="range" min="0" max="10" x-model.number="after" @input="updateAfter()" class="mt-2 w-full accent-[#55745c]" aria-label="Напряжение после">
         <p class="mt-2 text-[10px] leading-relaxed text-muted">Если напряжение снизилось хотя бы на 1 балл — это уже результат.</p>
     </div>
 

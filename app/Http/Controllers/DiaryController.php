@@ -54,7 +54,7 @@ class DiaryController extends Controller
             ->groupBy('emotion_id')
             ->map(fn ($group): array => [
                 'label' => $group->first()->emotion->name,
-                'color' => $group->first()->emotion->color ?? '#2D5BFF',
+                'color' => $group->first()->emotion->color ?? '#a33f22',
                 'count' => $group->count(),
             ])
             ->sortByDesc('count')

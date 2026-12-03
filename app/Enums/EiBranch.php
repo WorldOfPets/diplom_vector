@@ -35,11 +35,11 @@ enum EiBranch: string
     public function color(): string
     {
         return match ($this) {
-            self::Perception => '#2D5BFF',
-            self::Understanding => '#7C5CFF',
-            self::Using => '#0EA5A4',
-            self::Managing => '#FF6B4A',
-            self::Motivation => '#D97706',
+            self::Perception => '#a33f22',
+            self::Understanding => '#6a5a8a',
+            self::Using => '#3f6249',
+            self::Managing => '#c05a3a',
+            self::Motivation => '#a8731f',
         };
     }
 

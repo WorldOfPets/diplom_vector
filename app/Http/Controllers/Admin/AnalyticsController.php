@@ -162,7 +162,7 @@ class AnalyticsController extends Controller
                 return [
                     'label' => $label,
                     'value' => $values->isEmpty() ? null : round((float) $values->avg(), 1),
-                    'color' => '#D97706',
+                    'color' => '#a8731f',
                 ];
             })->values();
         }

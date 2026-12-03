@@ -37,7 +37,7 @@
                         @if($cover)
                             <x-photo :path="$cover" credit="overlay" class="h-full" img-class="h-full w-full object-cover" />
                         @else
-                            <div class="flex h-full items-center justify-center text-3xl">📖</div>
+                            <div class="flex h-full items-center justify-center text-muted"><x-icon name="book" class="h-8 w-8" /></div>
                         @endif
                         @if($steps === 3)
                             <span class="chip absolute right-3 top-3 border-mint/20 bg-mint-soft text-mint-ink shadow-sm">
@@ -45,7 +45,7 @@
                                 {{ $steps }}/3
                             </span>
                         @else
-                            <span class="chip absolute right-3 top-3 border-white/25 bg-ink/80 text-white shadow-sm backdrop-blur">
+                            <span class="chip absolute right-3 top-3 border-white/25 bg-inverse/85 text-white shadow-sm backdrop-blur">
                                 {{ $steps }}/3
                             </span>
                         @endif

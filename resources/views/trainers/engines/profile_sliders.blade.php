@@ -28,7 +28,7 @@
                     </span>
                     <span style="color: {{ \App\Support\Color::safe($area['color'] ?? null) }};" x-text="response.values?.[@js($area['key'])] ?? 5"></span>
                 </div>
-                <input type="range" min="0" max="{{ $max }}" x-model.number="response.values[@js($area['key'])]" class="mt-2 w-full accent-[#2D5BFF]" aria-label="{{ $area['label'] }}">
+                <input type="range" min="0" max="{{ $max }}" x-model.number="response.values[@js($area['key'])]" class="mt-2 w-full accent-[#a33f22]" aria-label="{{ $area['label'] }}">
             </div>
         @endforeach
     </div>

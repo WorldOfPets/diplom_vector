@@ -74,7 +74,7 @@
                            max="{{ $beforeAfter['max'] ?? 10 }}"
                            :value="values[@js($slider['key'])] ?? 0"
                            @input="update(@js($slider['key']), Number($event.target.value))"
-                           class="mt-2 w-full accent-[#2D5BFF]"
+                           class="mt-2 w-full accent-[#a33f22]"
                            aria-label="{{ $slider['label'] }}">
                 </div>
             @endforeach

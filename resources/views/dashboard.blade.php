@@ -6,11 +6,11 @@
     $user = auth()->user();
     $firstName = \Illuminate\Support\Str::of($user->name)->explode(' ')->first();
     $palette = [
-        'blue' => ['soft' => 'bg-brand-soft', 'text' => 'text-brand-deep', 'ring' => '#2D5BFF'],
-        'lilac' => ['soft' => 'bg-lilac-soft', 'text' => 'text-lilac', 'ring' => '#7C5CFF'],
-        'coral' => ['soft' => 'bg-coral-soft', 'text' => 'text-coral', 'ring' => '#FF6B4A'],
-        'mint' => ['soft' => 'bg-mint-soft', 'text' => 'text-mint-ink', 'ring' => '#2BB673'],
-        'amber' => ['soft' => 'bg-amber-soft', 'text' => 'text-amber-ink', 'ring' => '#D97706'],
+        'blue' => ['soft' => 'bg-brand-soft', 'text' => 'text-brand-deep', 'ring' => '#a33f22'],
+        'lilac' => ['soft' => 'bg-lilac-soft', 'text' => 'text-lilac', 'ring' => '#6a5a8a'],
+        'coral' => ['soft' => 'bg-coral-soft', 'text' => 'text-coral', 'ring' => '#c05a3a'],
+        'mint' => ['soft' => 'bg-mint-soft', 'text' => 'text-mint-ink', 'ring' => '#55745c'],
+        'amber' => ['soft' => 'bg-amber-soft', 'text' => 'text-amber-ink', 'ring' => '#a8731f'],
     ];
     $hasEi = $tests->contains(fn ($test) => $test->kind !== 'motivation' && $test->latest_attempt !== null);
     $diagCovers = $tests
@@ -22,7 +22,7 @@
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
             <p class="section-eyebrow">{{ now()->translatedFormat('j F, l') }}</p>
-            <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Привет, {{ $firstName }}</h1>
+            <h1 class="mt-2 font-display text-4xl text-ink sm:text-5xl">Практика на сегодня</h1>
             <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
                 {{ $hasEi ? tone('dashboard.greeting.has_ei') : tone('dashboard.greeting.new') }}
             </p>
@@ -46,7 +46,7 @@
     </div>
 
     <a href="{{ route('progress.index') }}" class="card mt-5 flex items-center gap-3 p-4 transition hover:border-brand/30 sm:gap-4 sm:p-5">
-        <x-progress-ring :value="$contentProgress['percent']" :size="62" :stroke="6" color="#2D5BFF" />
+        <x-progress-ring :value="$contentProgress['percent']" :size="62" :stroke="6" color="#a33f22" />
         <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-2">
                 <p class="text-sm font-extrabold">{{ tone('dashboard.progress.title') }}</p>
@@ -65,7 +65,6 @@
 
     <section id="guide" class="mt-5 scroll-mt-24 overflow-hidden rounded-[2rem] border border-line/70 bg-surface shadow-soft">
         <div class="relative p-5 sm:p-7">
-            <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-soft/80"></div>
             <div class="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div class="max-w-2xl">
                     <p class="section-eyebrow">{{ tone('dashboard.guide.eyebrow') }}</p>
@@ -124,14 +123,13 @@
     <div class="mt-7 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
         <div class="space-y-5">
             @if(! $hasEi)
-                <section class="relative overflow-hidden rounded-3xl bg-inverse p-6 text-white sm:p-7">
-                    <div class="absolute -right-8 -top-10 h-40 w-40 rounded-full bg-brand/30 blur-2xl"></div>
+                <section class="relative overflow-hidden rounded-[1.25rem] bg-inverse p-6 text-white sm:p-7">
                     <div class="relative">
                         <span class="chip border-white/15 bg-white/10 text-white/70">{{ tone('dashboard.first_step.eyebrow') }}</span>
-                        <h2 class="mt-3 text-2xl font-extrabold tracking-tight">{{ tone('dashboard.first_step.title') }}</h2>
+                        <h2 class="mt-3 font-display text-2xl">{{ tone('dashboard.first_step.title') }}</h2>
                         <p class="mt-2 max-w-md text-sm leading-relaxed text-white/60">{{ tone('dashboard.first_step.text') }}</p>
                         <div class="mt-5 flex flex-wrap gap-2">
-                            <a href="{{ route('tests.index') }}" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-slate-900 transition hover:bg-white/90">
+                            <a href="{{ route('tests.index') }}" class="inline-flex items-center gap-2 rounded-[0.625rem] bg-[#f3eee4] px-4 py-2.5 text-xs font-extrabold text-[#1a1814] transition hover:bg-white">
                                 {{ tone('dashboard.first_step.cta') }} <x-icon name="arrow-right" class="h-3.5 w-3.5" />
                             </a>
                             <span class="rounded-full border border-white/15 px-3 py-2 text-[11px] font-bold text-white/70">12–30 минут</span>
@@ -139,8 +137,7 @@
                     </div>
                 </section>
             @elseif($nextTrainer)
-                <section class="card relative overflow-hidden p-6 sm:p-7">
-                    <div class="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-brand-soft"></div>
+                <section class="card p-6 sm:p-7">
                     <div class="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <p class="section-eyebrow">{{ tone('dashboard.next.eyebrow') }}</p>

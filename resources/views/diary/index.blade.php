@@ -11,13 +11,13 @@
             'datasets' => [[
                 'label' => 'Средняя интенсивность',
                 'data' => $chart['intensity'],
-                'borderColor' => '#2D5BFF',
-                'backgroundColor' => 'rgba(45, 91, 255, 0.10)',
+                'borderColor' => '#a33f22',
+                'backgroundColor' => 'rgba(163, 63, 34, 0.10)',
                 'fill' => true,
                 'tension' => 0.35,
                 'spanGaps' => true,
                 'pointRadius' => 3,
-                'pointBackgroundColor' => '#2D5BFF',
+                'pointBackgroundColor' => '#a33f22',
             ]],
         ],
         'options' => [
@@ -25,8 +25,8 @@
             'maintainAspectRatio' => false,
             'plugins' => ['legend' => ['display' => false]],
             'scales' => [
-                'x' => ['grid' => ['display' => false], 'ticks' => ['color' => '#8B93A3', 'font' => ['size' => 9]]],
-                'y' => ['beginAtZero' => true, 'max' => 5, 'ticks' => ['stepSize' => 1, 'color' => '#8B93A3', 'font' => ['size' => 9]], 'grid' => ['color' => 'rgba(139,147,163,0.22)']],
+                'x' => ['grid' => ['display' => false], 'ticks' => ['color' => '#8a8174', 'font' => ['size' => 9]]],
+                'y' => ['beginAtZero' => true, 'max' => 5, 'ticks' => ['stepSize' => 1, 'color' => '#8a8174', 'font' => ['size' => 9]], 'grid' => ['color' => 'rgba(112, 105, 93, 0.22)']],
             ],
         ],
     ];
@@ -45,7 +45,7 @@
             'responsive' => true,
             'maintainAspectRatio' => false,
             'cutout' => '68%',
-            'plugins' => ['legend' => ['position' => 'bottom', 'labels' => ['color' => '#8B93A3', 'boxWidth' => 8, 'boxHeight' => 8, 'font' => ['size' => 10]]]],
+            'plugins' => ['legend' => ['position' => 'bottom', 'labels' => ['color' => '#8a8174', 'boxWidth' => 8, 'boxHeight' => 8, 'font' => ['size' => 10]]]],
         ],
     ];
 
@@ -119,7 +119,7 @@
                             <label for="intensity">Интенсивность</label>
                             <span class="text-brand" id="intensity-value" x-text="intensity">3</span>
                         </div>
-                        <input type="range" min="1" max="5" name="intensity" id="intensity" x-model.number="intensity" class="mt-2 w-full accent-[#2D5BFF]">
+                        <input type="range" min="1" max="5" name="intensity" id="intensity" x-model.number="intensity" class="mt-2 w-full accent-[#a33f22]">
                         <div class="mt-1 flex justify-between text-[10px] font-semibold text-muted"><span>едва заметно</span><span>очень сильно</span></div>
                     </div>
 

@@ -85,25 +85,25 @@
                         <div class="space-y-3">
                             <label class="block cursor-pointer">
                                 <input type="radio" name="tone" value="vibe" x-model="tone" class="sr-only">
-                                <div class="rounded-2xl border p-3 transition" :class="tone === 'vibe' ? 'border-brand bg-brand-soft/40 ring-4 ring-brand/10' : 'border-line hover:border-brand/30'">
+                                <div class="rounded-[0.625rem] border p-3 transition-colors" :class="tone === 'vibe' ? 'border-brand bg-brand-soft/40 ring-4 ring-brand/10' : 'border-line hover:border-brand/30'">
                                     <div class="flex items-center justify-between gap-2">
-                                        <p class="text-sm font-extrabold">{{ tone('preferences.tone.vibe') }}</p>
-                                        <span class="chip px-2 py-0.5 text-[10px]">🔥</span>
+                                        <p class="text-sm font-medium">{{ tone('preferences.tone.vibe') }}</p>
+                                        <span class="grid h-5 w-5 place-items-center rounded-md border border-line text-brand"><x-icon name="flame" class="h-3 w-3" /></span>
                                     </div>
                                     <p class="mt-1 text-[11px] text-muted">{{ tone('preferences.tone.vibe_hint') }}</p>
-                                    <p class="mt-2 rounded-xl bg-surface/70 px-3 py-2 text-xs leading-relaxed text-ink-soft">{{ tone('preferences.preview.vibe') }}</p>
+                                    <p class="mt-2 rounded-md bg-surface/70 px-3 py-2 text-xs leading-relaxed text-ink-soft">{{ tone('preferences.preview.vibe') }}</p>
                                 </div>
                             </label>
 
                             <label class="block cursor-pointer">
                                 <input type="radio" name="tone" value="professional" x-model="tone" class="sr-only">
-                                <div class="rounded-2xl border p-3 transition" :class="tone === 'professional' ? 'border-brand bg-brand-soft/40 ring-4 ring-brand/10' : 'border-line hover:border-brand/30'">
+                                <div class="rounded-[0.625rem] border p-3 transition-colors" :class="tone === 'professional' ? 'border-brand bg-brand-soft/40 ring-4 ring-brand/10' : 'border-line hover:border-brand/30'">
                                     <div class="flex items-center justify-between gap-2">
-                                        <p class="text-sm font-extrabold">{{ tone('preferences.tone.professional') }}</p>
-                                        <span class="chip px-2 py-0.5 text-[10px]">🎓</span>
+                                        <p class="text-sm font-medium">{{ tone('preferences.tone.professional') }}</p>
+                                        <span class="grid h-5 w-5 place-items-center rounded-md border border-line text-lilac"><x-icon name="sparkles" class="h-3 w-3" /></span>
                                     </div>
                                     <p class="mt-1 text-[11px] text-muted">{{ tone('preferences.tone.professional_hint') }}</p>
-                                    <p class="mt-2 rounded-xl bg-surface/70 px-3 py-2 text-xs leading-relaxed text-ink-soft">{{ tone('preferences.preview.professional') }}</p>
+                                    <p class="mt-2 rounded-md bg-surface/70 px-3 py-2 text-xs leading-relaxed text-ink-soft">{{ tone('preferences.preview.professional') }}</p>
                                 </div>
                             </label>
                         </div>

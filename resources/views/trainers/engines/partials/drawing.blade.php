@@ -6,7 +6,7 @@
     ));
 
     if ($palette === []) {
-        $palette = ['#FF6B4A', '#F59E0B', '#2D5BFF', '#2BB673', '#7C5CFF'];
+        $palette = ['#c05a3a', '#a8731f', '#a33f22', '#55745c', '#6a5a8a'];
     }
 
     $background = in_array($drawing['background'] ?? 'blank', ['blank', 'body', 'shield'], true)

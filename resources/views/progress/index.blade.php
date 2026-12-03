@@ -26,7 +26,7 @@
     <section class="card mt-6 overflow-hidden p-5 sm:p-7">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
             <div class="flex justify-center sm:justify-start">
-                <x-progress-ring :value="$summary['percent']" :size="124" :stroke="10" color="#2D5BFF" />
+                <x-progress-ring :value="$summary['percent']" :size="124" :stroke="10" color="#a33f22" />
             </div>
             <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-end justify-between gap-2">
@@ -87,8 +87,8 @@
         <div class="mt-3 grid gap-3 sm:grid-cols-3">
             @foreach($stageMeta as $stage => $meta)
                 @php $snapshot = $snapshots->get($stage); @endphp
-                <div class="card relative overflow-hidden p-4">
-                    <div class="absolute -right-4 -top-4 h-16 w-16 rounded-full {{ $snapshot ? 'bg-mint-soft' : 'bg-paper-deep' }}"></div>
+                <div class="card relative p-4">
+                    <div class="absolute right-4 top-4 h-2 w-2 rounded-full {{ $snapshot ? 'bg-mint' : 'bg-paper-deep' }}"></div>
                     <div class="relative">
                         <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">{{ $meta['hint'] }}</p>
                         <p class="mt-1 text-xl font-extrabold">{{ $meta['label'] }}</p>
@@ -166,7 +166,7 @@
     @if($summary['certificate_ready'] && ! $feedback)
         <section id="feedback" class="mt-5 scroll-mt-24 overflow-hidden rounded-[1.75rem] border border-line bg-surface">
             <div class="grid lg:grid-cols-[0.78fr_1.22fr]">
-                <div class="relative overflow-hidden bg-ink p-6 text-paper sm:p-8">
+                <div class="relative overflow-hidden bg-inverse p-6 text-white sm:p-8">
                     <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10"></div>
                     <div class="pointer-events-none absolute -bottom-20 -left-12 h-48 w-48 rounded-full border border-white/10"></div>
                     <p class="relative font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">Финальный шаг</p>

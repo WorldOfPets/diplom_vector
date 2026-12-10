@@ -425,3 +425,18 @@
     cursor: grabbing;
     transition: none;
 }
+
+/* Keep the smallest labels readable in the mobile shell (bottom nav + cards). */
+@media (max-width: 1023px) {
+    .text-\[8px\] {
+        font-size: 0.6875rem;
+    }
+
+    .text-\[9px\],
+    .text-\[10px\],
+    .text-\[11px\],
+    .chip,
+    .section-eyebrow {
+        font-size: 0.75rem;
+    }
+}

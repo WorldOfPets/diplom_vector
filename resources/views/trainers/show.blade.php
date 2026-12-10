@@ -32,6 +32,12 @@
                 </x-alert>
             @endif
 
+            @if($redrawing ?? false)
+                <x-alert type="info" class="mb-5">
+                    <span>Вы перерисовываете рисунок. Остальные ответы сохранены, а прошлый результат останется отдельной попыткой. Измените рисунок и сохраните упражнение.</span>
+                </x-alert>
+            @endif
+
             <form method="POST"
                   action="{{ route('trainers.submit', $trainer) }}"
                   x-data="trainerForm({

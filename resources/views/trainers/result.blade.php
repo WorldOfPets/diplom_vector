@@ -102,7 +102,7 @@
             @endphp
 
             @if(! empty($drawingConfig) && ! empty($attempt->response['strokes']))
-                @include('trainers.engines.partials.drawing', ['config' => ['drawing' => $drawingConfig], 'saved' => $attempt->response ?? [], 'readonly' => true])
+                @include('trainers.engines.partials.drawing', ['config' => ['drawing' => $drawingConfig], 'saved' => $attempt->response ?? [], 'readonly' => true, 'redrawUrl' => route('trainers.show', $trainer).'?redraw='.$attempt->id])
             @endif
 
             @if($chartConfig)

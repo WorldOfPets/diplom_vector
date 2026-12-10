@@ -50,6 +50,28 @@ class TrainerController extends Controller
             ])->save();
         }
 
+        $redrawSource = null;
+        $redrawing = false;
+
+        if ($request->integer('redraw') > 0 && $trainer->engine === 'reflection' && ! empty($trainer->config['drawing'])) {
+            $redrawSource = TrainerAttempt::query()
+                ->whereKey($request->integer('redraw'))
+                ->where('user_id', $request->user()->id)
+                ->where('trainer_id', $trainer->id)
+                ->where('status', 'completed')
+                ->first();
+
+            if ($redrawSource !== null) {
+                $redrawing = true;
+
+                if ($attempt->wasRecentlyCreated || empty($attempt->response)) {
+                    $response = is_array($redrawSource->response) ? $redrawSource->response : [];
+                    unset($response['strokes']);
+                    $attempt->forceFill(['response' => $response])->save();
+                }
+            }
+        }
+
         $completed = TrainerAttempt::query()
             ->where('user_id', $request->user()->id)
             ->where('trainer_id', $trainer->id)
@@ -63,6 +85,7 @@ class TrainerController extends Controller
             'config' => $engine->publicConfig($trainer->config ?? []),
             'attempt' => $attempt,
             'completedAttempt' => $completed,
+            'redrawing' => $redrawing,
         ]);
     }
 

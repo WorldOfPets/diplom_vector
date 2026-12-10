@@ -26,6 +26,7 @@
         : 'blank';
     $strokes = is_array($saved['strokes'] ?? null) ? $saved['strokes'] : [];
     $readonly = (bool) ($readonly ?? false);
+    $redrawUrl = $redrawUrl ?? null;
     $title = $readonly
         ? ($drawing['result_title'] ?? 'Ваш рисунок')
         : ($drawing['title'] ?? 'Нарисуйте состояние');
@@ -42,7 +43,15 @@
                 <p class="mt-1 max-w-lg text-xs leading-relaxed text-muted">{{ $prompt }}</p>
             </div>
         </div>
-        <span class="chip" x-text="`${count} штрих(ов)`"></span>
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="chip" x-text="`${count} штрих(ов)`"></span>
+            @if($redrawUrl)
+                <a href="{{ $redrawUrl }}" class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[10px] font-extrabold text-muted transition hover:bg-paper">
+                    <x-icon name="refresh" class="h-3 w-3" />
+                    Перерисовать
+                </a>
+            @endif
+        </div>
     </div>
 
     @if(! $readonly)

@@ -113,4 +113,46 @@ class DiaryEncryptionTest extends TestCase
         $this->assertNull($entry->note);
         $this->assertNull($entry->body_zones);
     }
+
+    public function test_repeating_the_same_day_and_slot_updates_the_existing_entry(): void
+    {
+        $user = User::factory()->create([
+            'role' => UserRole::Student,
+            'consent_at' => now(),
+            'consent_version' => '1.0',
+        ]);
+
+        $emotion = Emotion::query()->create([
+            'slug' => 'calm',
+            'name' => 'Спокойствие',
+            'group' => 'primary',
+            'emoji' => '😌',
+            'sort' => 1,
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('diary.store'), [
+                'slot' => 'day',
+                'emotion_id' => $emotion->id,
+                'intensity' => 3,
+                'note' => 'Первая запись',
+            ])
+            ->assertRedirect(route('diary.index'));
+
+        $this->actingAs($user)
+            ->post(route('diary.store'), [
+                'slot' => 'day',
+                'emotion_id' => $emotion->id,
+                'intensity' => 5,
+                'note' => 'Обновлённая запись',
+            ])
+            ->assertRedirect(route('diary.index'));
+
+        $this->assertDatabaseCount('diary_entries', 1);
+
+        $entry = DiaryEntry::query()->firstOrFail();
+
+        $this->assertSame(5, $entry->intensity);
+        $this->assertSame('Обновлённая запись', $entry->note);
+    }
 }

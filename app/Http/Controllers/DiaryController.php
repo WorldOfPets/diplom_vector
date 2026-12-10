@@ -8,6 +8,7 @@ use App\Services\ContentProgressService;
 use App\Support\RussianTextGuard;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -99,20 +100,31 @@ class DiaryController extends Controller
 
         $this->guardFreeText($data);
 
-        DiaryEntry::query()->updateOrCreate(
-            [
+        $entryDate = isset($data['entry_date'])
+            ? Carbon::parse($data['entry_date'])->startOfDay()
+            : today()->startOfDay();
+
+        $entry = DiaryEntry::query()
+            ->where('user_id', $request->user()->id)
+            ->whereDate('entry_date', $entryDate->toDateString())
+            ->where('slot', $data['slot'])
+            ->first();
+
+        if ($entry === null) {
+            $entry = new DiaryEntry([
                 'user_id' => $request->user()->id,
-                'entry_date' => $data['entry_date'] ?? today()->toDateString(),
+                'entry_date' => $entryDate,
                 'slot' => $data['slot'],
-            ],
-            [
-                'emotion_id' => $data['emotion_id'],
-                'intensity' => $data['intensity'],
-                'cause' => $data['cause'] ?? null,
-                'body_zones' => $data['body_zones'] ?? null,
-                'note' => $data['note'] ?? null,
-            ],
-        );
+            ]);
+        }
+
+        $entry->fill([
+            'emotion_id' => $data['emotion_id'],
+            'intensity' => $data['intensity'],
+            'cause' => $data['cause'] ?? null,
+            'body_zones' => $data['body_zones'] ?? null,
+            'note' => $data['note'] ?? null,
+        ])->save();
 
         app(ContentProgressService::class)->sync($request->user());
 

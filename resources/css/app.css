@@ -429,7 +429,7 @@
 /* Keep the smallest labels readable in the mobile shell (bottom nav + cards). */
 @media (max-width: 1023px) {
     .text-\[8px\] {
-        font-size: 0.6875rem;
+        font-size: 0.75rem;
     }
 
     .text-\[9px\],

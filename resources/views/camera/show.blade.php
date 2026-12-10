@@ -128,7 +128,7 @@
                                         <div class="h-1 flex-1 overflow-hidden rounded-full bg-white/20">
                                             <div data-fill data-active="false" class="h-full rounded-full bg-brand/60 transition-all data-[active=true]:bg-mint" style="width: 0%"></div>
                                         </div>
-                                        <span data-score class="w-6 text-right text-[8px] font-bold tabular-nums text-white/70 sm:w-7">0%</span>
+                                        <span data-score class="w-7 text-right text-[8px] font-bold tabular-nums text-white/70 sm:w-8">0%</span>
                                     </div>
                                 @endforeach
                             </div>

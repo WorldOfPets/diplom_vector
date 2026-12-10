@@ -35,7 +35,7 @@
             @if($mode === 'profile')
                 <label class="flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition"
                        :class="response.choice === '{{ $option['id'] }}' ? 'border-brand bg-brand-soft/40' : 'border-line bg-surface hover:border-brand/20'">
-                    <input type="radio" name="choice" value="{{ $option['id'] }}" x-model="response.choice" class="mt-1 h-4 w-4 border-line text-brand focus:ring-brand">
+                    <input type="radio" name="choice" value="{{ $option['id'] }}" :checked="response.choice === '{{ $option['id'] }}'" @change="$dispatch('response-patch', { choice: '{{ $option['id'] }}' })" class="mt-1 h-4 w-4 border-line text-brand focus:ring-brand" required>
                     <span class="text-sm leading-relaxed">{{ $option['label'] }}</span>
                 </label>
             @else
@@ -61,5 +61,7 @@
 
     @if($mode !== 'profile')
         <p class="mt-3 text-[11px] leading-relaxed text-muted">Лучшая и худшая реакции не могут совпадать. Выберите два разных варианта.</p>
+    @else
+        <p class="mt-3 text-[11px] leading-relaxed text-muted">Выберите один вариант — без него профиль не построится.</p>
     @endif
 </div>

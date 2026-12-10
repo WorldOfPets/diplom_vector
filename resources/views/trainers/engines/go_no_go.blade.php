@@ -43,12 +43,14 @@
             <div class="mt-5 rounded-3xl border border-line bg-paper/60 p-6 text-center">
                 <p class="text-sm font-bold">Готовы?</p>
                 <p class="mt-1 text-xs text-muted">{{ $trials }} проб · стартовое окно {{ $window }} мс · адаптивная сложность</p>
+                <p class="mx-auto mt-2 max-w-md text-[11px] leading-relaxed text-muted">Зачем: тренируем паузу между сигналом и реакцией, чтобы в конфликте не срабатывать на автомате.</p>
                 @if($flipAfter > 0)
                     <div class="mx-auto mt-3 max-w-md rounded-2xl border border-amber/30 bg-amber-soft/50 p-3 text-left text-[11px] leading-relaxed text-amber-ink">
                         <p class="font-extrabold">Как играть</p>
                         <p class="mt-1">«{{ $config['go_label'] ?? 'Спокойно' }}» — нажмите. «{{ $config['nogo_label'] ?? 'Триггер' }}» — не нажимайте.</p>
                         <p class="mt-1">После {{ $flipAfter }}-й пробы правило меняется: нажимать нужно на «{{ $config['nogo_label'] ?? 'Триггер' }}», а «{{ $config['go_label'] ?? 'Спокойно' }}» — пропускать.</p>
                         <p class="mt-1">Под сигналом всегда есть подсказка «Нажмите» или «Не нажимайте» — ориентируйтесь на неё, а не на смысл слова.</p>
+                        <p class="mt-1">Перед сменой правил игра сделает паузу: прочитайте новое правило и нажмите «Понял, продолжить».</p>
                     </div>
                 @endif
                 <button type="button" @click="start()" class="btn-primary mt-4 px-6 py-2.5 text-xs">Начать игру</button>
@@ -60,8 +62,10 @@
 
             <div class="relative mt-3">
                 <div x-show="announcement" x-cloak
-                     class="absolute inset-0 z-10 grid place-items-center rounded-3xl border border-amber/40 bg-amber-soft px-5 text-center text-xs font-extrabold leading-relaxed text-amber-ink"
-                     x-text="announcement"></div>
+                     class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 overflow-y-auto rounded-3xl border border-amber/40 bg-amber-soft px-5 py-4 text-center text-xs font-extrabold leading-relaxed text-amber-ink">
+                    <p x-text="announcement"></p>
+                    <button type="button" x-show="rulePause" @click="resumeAfterFlip()" class="btn-primary px-4 py-2 text-xs">Понял, продолжить</button>
+                </div>
 
                 <div class="grid min-h-44 place-items-center rounded-3xl border border-line bg-paper/60 p-5 transition"
                      :class="lastResult === 'ok' ? 'ring-4 ring-mint/20' : (lastResult === 'miss' ? 'ring-4 ring-rose/20' : '')">
@@ -80,7 +84,11 @@
                 </div>
             </div>
 
-            <button type="button" @click="react()" class="btn-secondary mt-3 w-full py-3 text-sm">Нажать</button>
+            <button type="button" @click="react()" class="btn-secondary mt-3 w-full select-none py-3 text-sm transition duration-100 active:scale-[0.98] active:border-brand/40 active:bg-brand-soft active:text-brand-deep" :class="pressed ? 'scale-[0.98] border-brand/40 bg-brand-soft text-brand-deep' : ''">
+                <span x-show="!pressed" class="inline-flex items-center gap-2">Нажать</span>
+                <span x-show="pressed" x-cloak class="inline-flex items-center gap-2"><x-icon name="check" class="h-4 w-4" /> Нажато</span>
+            </button>
+            <span class="sr-only" aria-live="polite" x-text="pressed ? 'Кнопка нажата' : ''"></span>
             <p class="mt-2 text-center text-[10px] font-semibold text-muted">Можно нажимать пробел. Отвлекающие слова игнорируйте.</p>
         </div>
 

@@ -58,6 +58,10 @@ class StopCrankInstructionsTest extends TestCase
             ->assertSee('Как играть')
             ->assertSee('После 15-й пробы правило меняется')
             ->assertSee('нажимать нужно на «Триггер»', false)
+            ->assertSee('Перед сменой правил игра сделает паузу')
+            ->assertSee('Зачем: тренируем паузу между сигналом и реакцией')
+            ->assertSee('Понял, продолжить', false)
+            ->assertSee('Нажато', false)
             ->assertSee('x-text="ruleText"', false);
     }
 }

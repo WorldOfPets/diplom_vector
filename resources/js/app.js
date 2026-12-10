@@ -1019,7 +1019,7 @@ document.addEventListener('alpine:init', () => {
     }));
 
     Alpine.data('trainerForm', (options) => ({
-        response: options.initial ?? {},
+        response: Array.isArray(options.initial) && options.initial.length === 0 ? {} : (options.initial ?? {}),
         submitting: false,
         error: null,
 
@@ -1936,6 +1936,10 @@ document.addEventListener('alpine:init', () => {
         distractor: null,
         lastResult: null,
         defaults: null,
+        pressed: false,
+        pressTimer: null,
+        rulePause: false,
+        flipResolver: null,
 
         init() {
             this.defaults = {
@@ -1956,6 +1960,10 @@ document.addEventListener('alpine:init', () => {
         destroy() {
             if (this.handler) {
                 window.removeEventListener('keydown', this.handler);
+            }
+
+            if (this.pressTimer) {
+                clearTimeout(this.pressTimer);
             }
         },
 
@@ -2015,6 +2023,9 @@ document.addEventListener('alpine:init', () => {
             this.announcement = null;
             this.distractor = null;
             this.lastResult = null;
+            this.pressed = false;
+            this.rulePause = false;
+            this.flipResolver = null;
 
             if (this.defaults) {
                 this.goLabel = this.defaults.goLabel;
@@ -2094,15 +2105,33 @@ document.addEventListener('alpine:init', () => {
             this.flipped = true;
             this.showSignal = false;
             this.distractor = null;
-            this.announcement = `Правила поменялись. Теперь нажимайте на «${this.goLabel}», а «${this.nogoLabel}» пропускайте.`;
+            this.rulePause = true;
+            this.announcement = `Правила поменялись. Теперь нажимайте на «${this.goLabel}», а «${this.nogoLabel}» пропускайте. Прочитайте и продолжите, когда будете готовы.`;
 
-            await this.sleep(2200);
+            await new Promise((resolve) => {
+                this.flipResolver = resolve;
+            });
 
+            this.rulePause = false;
             this.announcement = null;
             this.lastResult = null;
         },
 
+        resumeAfterFlip() {
+            if (this.flipResolver) {
+                const resolve = this.flipResolver;
+                this.flipResolver = null;
+                resolve();
+            }
+        },
+
         react() {
+            this.pressed = true;
+            clearTimeout(this.pressTimer);
+            this.pressTimer = setTimeout(() => {
+                this.pressed = false;
+            }, 220);
+
             if (!this.running || !this.showSignal || this.reacted) {
                 return;
             }

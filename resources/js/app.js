@@ -1403,6 +1403,10 @@ document.addEventListener('alpine:init', () => {
 
     Alpine.data('drawingBoard', (options) => ({
         palette: options.palette ?? [],
+        extraPalette: Array.isArray(options.extraPalette)
+            ? options.extraPalette.filter((tone) => /^#[0-9a-f]{6}$/i.test(tone))
+            : [],
+        paletteOpen: false,
         color: options.palette?.[0] ?? '#a33f22',
         brush: 6,
         brushes: [3, 6, 12],
@@ -1440,6 +1444,28 @@ document.addEventListener('alpine:init', () => {
 
         get count() {
             return this.strokes.length;
+        },
+
+        selectColor(value) {
+            const color = String(value ?? '').trim();
+
+            if (!/^#[0-9a-f]{6}$/i.test(color)) {
+                return;
+            }
+
+            this.color = color;
+        },
+
+        togglePalette() {
+            this.paletteOpen = !this.paletteOpen;
+
+            if (!this.paletteOpen || !window.matchMedia('(max-width: 1023px)').matches) {
+                return;
+            }
+
+            window.setTimeout(() => {
+                document.querySelector('[data-palette-panel]')?.scrollIntoView({ block: 'center' });
+            }, 150);
         },
 
         resize() {

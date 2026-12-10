@@ -9,6 +9,18 @@
         $palette = ['#c05a3a', '#a8731f', '#a33f22', '#55745c', '#6a5a8a'];
     }
 
+    $extraPalette = array_values(array_filter(
+        is_array($drawing['palette_extra'] ?? null)
+            ? $drawing['palette_extra']
+            : (is_array($drawing['extra_palette'] ?? null) ? $drawing['extra_palette'] : [
+                '#8f3b24', '#e0a184', '#d9a75d', '#7a5312',
+                '#3f6249', '#93b79c', '#514374', '#b5a4d6',
+                '#a83a3a', '#e58b8b', '#70695d', '#2e2820',
+            ]),
+        fn (mixed $color): bool => is_string($color) && preg_match('/^#[0-9a-f]{6}$/i', $color) === 1,
+    ));
+    $extraPalette = array_values(array_diff($extraPalette, $palette));
+
     $background = in_array($drawing['background'] ?? 'blank', ['blank', 'body', 'shield'], true)
         ? ($drawing['background'] ?? 'blank')
         : 'blank';
@@ -21,7 +33,7 @@
 @endphp
 
 <div class="card p-5 sm:p-6"
-     x-data="drawingBoard({ palette: @js($palette), initial: @js($strokes), readonly: {{ $readonly ? 'true' : 'false' }}, maxPoints: {{ (int) ($drawing['max_points'] ?? 4000) }} })">
+     x-data="drawingBoard({ palette: @js($palette), extraPalette: @js($extraPalette), initial: @js($strokes), readonly: {{ $readonly ? 'true' : 'false' }}, maxPoints: {{ (int) ($drawing['max_points'] ?? 4000) }} })">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="flex items-start gap-3">
             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-coral-soft text-coral"><x-icon name="edit" class="h-4 w-4" /></span>
@@ -37,12 +49,20 @@
         <div class="mt-4 flex flex-wrap items-center gap-2">
             @foreach($palette as $color)
                 <button type="button"
-                        @click="color = @js($color)"
+                        @click="selectColor(@js($color))"
                         class="h-8 w-8 rounded-full border-2 transition"
                         :class="color === @js($color) ? 'border-ink scale-110' : 'border-white/80'"
                         :style="'background-color: ' + @js($color)"
                         aria-label="Цвет {{ $color }}"></button>
             @endforeach
+
+            <button type="button" @click="togglePalette()" :aria-expanded="paletteOpen.toString()" class="inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-3 text-[10px] font-extrabold text-muted transition hover:bg-paper">
+                <span class="h-2.5 w-2.5 rounded-full border border-line" :style="'background-color: ' + color"></span>
+                Палитра
+                <span class="inline-flex transition-transform" :class="paletteOpen ? 'rotate-180' : ''">
+                    <x-icon name="chevron-down" class="h-3 w-3" />
+                </span>
+            </button>
 
             <span class="mx-1 h-6 w-px bg-line"></span>
 
@@ -64,6 +84,29 @@
             <button type="button" @click="clear()" :disabled="count === 0" class="rounded-full border border-line px-3 py-1.5 text-[10px] font-extrabold text-muted transition hover:bg-paper disabled:opacity-40">
                 Очистить
             </button>
+        </div>
+
+        <div x-show="paletteOpen" x-cloak x-ref="palettePanel" data-palette-panel class="mt-3 rounded-2xl border border-line bg-paper/60 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-mono text-[10px] font-semibold text-muted">Дополнительные цвета</p>
+                <span class="font-mono text-[10px] tabular-nums text-muted" x-text="color.toUpperCase()"></span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-2">
+                <template x-for="tone in extraPalette" :key="tone">
+                    <button type="button" @click="selectColor(tone)"
+                            class="h-9 w-9 rounded-full border-2 transition active:scale-95"
+                            :class="color === tone ? 'border-ink scale-110' : 'border-white/80'"
+                            :style="'background-color: ' + tone"
+                            :aria-label="'Цвет ' + tone"></button>
+                </template>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-line/60 pt-3">
+                <label class="inline-flex items-center gap-2 text-[10px] font-bold text-muted">
+                    Свой цвет
+                    <input type="color" :value="color" @input="selectColor($event.target.value)" class="h-8 w-12 cursor-pointer rounded-lg border border-line bg-surface p-1" aria-label="Выбрать свой цвет">
+                </label>
+                <span class="text-[10px] leading-relaxed text-muted">Любой оттенок, если в палитре нет нужного.</span>
+            </div>
         </div>
     @endif
 

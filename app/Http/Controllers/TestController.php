@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\EiBranch;
 use App\Models\Test;
 use App\Models\TestAttempt;
+use App\Models\TestItem;
 use App\Models\TestResponse;
 use App\Models\Trainer;
 use App\Services\ContentProgressService;
@@ -12,6 +13,7 @@ use App\Services\EiInterpretationService;
 use App\Services\EiScoringService;
 use App\Services\MotivationScoringService;
 use App\Support\Levels;
+use App\Support\SeededShuffle;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -136,7 +138,7 @@ class TestController extends Controller
 
         return view('tests.take', [
             'attempt' => $attempt->load('test'),
-            'items' => $items->map(fn ($item): array => $item->publicData())->values(),
+            'items' => $items->map(fn (TestItem $item): array => $this->publicItemData($item, $attempt))->values(),
             'savedAnswers' => $answers,
             'timeLimit' => $attempt->test->time_limit_min,
         ]);
@@ -409,6 +411,47 @@ class TestController extends Controller
             'colors' => $colors,
             'series' => $series,
         ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function publicItemData(TestItem $item, TestAttempt $attempt): array
+    {
+        $data = $item->publicData();
+        $config = is_array($data['config'] ?? null) ? $data['config'] : [];
+        $seed = $attempt->id.'|'.$item->id;
+
+        switch ($data['type'] ?? null) {
+            case 'single':
+            case 'multi':
+            case 'best_worst':
+                if (isset($config['options']) && is_array($config['options'])) {
+                    $config['options'] = SeededShuffle::shuffle($config['options'], $seed.'|options');
+                }
+                break;
+
+            case 'scene':
+            case 'image_choice':
+                if (isset($config['emotions']) && is_array($config['emotions'])) {
+                    $config['emotions'] = SeededShuffle::shuffle($config['emotions'], $seed.'|emotions');
+                }
+                break;
+
+            case 'matching':
+                if (isset($config['left']) && is_array($config['left'])) {
+                    $config['left'] = SeededShuffle::shuffle($config['left'], $seed.'|left');
+                }
+
+                if (isset($config['right']) && is_array($config['right'])) {
+                    $config['right'] = SeededShuffle::shuffle($config['right'], $seed.'|right');
+                }
+                break;
+        }
+
+        $data['config'] = $config;
+
+        return $data;
     }
 
     /**
